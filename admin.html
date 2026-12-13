@@ -1,9 +1,423 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b0d"><title>Quản trị — Mê Truyện</title><link rel="stylesheet" href="assets/css/style.css"><style>
-.admin-wrap{max-width:1100px}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}.admin-login{max-width:480px;margin:24px auto}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line,#333)}.admin-item small{display:block;color:var(--muted,#aaa);margin-top:5px}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-actions button{cursor:pointer}.hidden{display:none!important}.chapter-editor{border:1px solid var(--line,#333);border-radius:12px;padding:12px;margin:12px 0}.chapter-editor h3{margin:0 0 8px}.danger{background:#7d2038!important;color:#fff!important}.admin-note{font-size:.92rem;color:var(--muted,#aaa)}
-</style></head><body><header class="topbar"><a class="brand" href="index.html">MÊ <span>TRUYỆN</span></a><nav><a href="index.html">← Xem website</a></nav></header>
-<main class="wrap admin-wrap"><span class="eyebrow">QUẢN LÝ NỘI DUNG</span><h1>Quản trị thư viện</h1>
-<section id="loginPanel" class="panel admin-login"><h2>Đăng nhập quản trị</h2><p class="muted">Đăng nhập bằng tài khoản đã tạo trong Supabase Authentication.</p><form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required placeholder="email@example.com"><label for="password">Mật khẩu</label><input id="password" type="password" autocomplete="current-password" required placeholder="Mật khẩu Supabase"><div class="btn-row"><button class="btn primary" type="submit">Đăng nhập</button></div><p id="loginMessage" class="status-message" role="status"></p></form></section>
-<section id="adminPanel" class="hidden"><div class="notice">Dữ liệu được lưu trực tiếp trên Supabase và có thể hiển thị trên website sau khi tải lại. Ảnh chương cần dùng URL HTTPS có thể truy cập công khai. Chỉ đăng nội dung bạn sở hữu hoặc được cấp phép.</div><div class="btn-row"><span id="signedInAs" class="muted"></span><button id="logoutBtn" class="btn secondary" type="button">Đăng xuất</button><button id="refreshBtn" class="btn secondary" type="button">Tải lại thư viện</button></div>
-<div class="admin-grid"><section class="panel"><h2 id="formTitle">Thêm truyện mới</h2><form id="storyForm"><input id="editId" type="hidden"><label for="title">Tên truyện *</label><input id="title" required maxlength="160" placeholder="Tên truyện BL"><label for="author">Tác giả</label><input id="author" placeholder="Tên tác giả"><label for="genres">Thể loại (phân cách bằng dấu phẩy)</label><input id="genres" value="BL, Manhwa Hàn Quốc" placeholder="BL, Hàn Quốc, Hiện đại"><label for="status">Trạng thái</label><select id="status"><option>Đang cập nhật</option><option>Hoàn thành</option><option>Tạm ngưng</option></select><label for="coverImage">URL ảnh bìa</label><input id="coverImage" type="url" placeholder="https://..."><label for="description">Giới thiệu</label><textarea id="description" rows="4" placeholder="Tóm tắt nội dung truyện..."></textarea><hr><h3>Thêm chương</h3><label for="chapterTitle">Tên chương</label><input id="chapterTitle" value="Chương 1" placeholder="Chương 1"><label for="chapterImages">URL ảnh chương (mỗi dòng một URL, theo thứ tự)</label><textarea id="chapterImages" rows="5" placeholder="https://.../001.jpg&#10;https://.../002.jpg"></textarea><label for="chapterText">Nội dung chữ (không bắt buộc)</label><textarea id="chapterText" rows="3"></textarea><p class="admin-note">Khi sửa truyện, nhập chương mới để thêm vào cuối danh sách. Các chương cũ được giữ nguyên.</p><div class="btn-row"><button class="btn primary" type="submit">Lưu lên Supabase</button><button class="btn secondary" type="button" id="resetForm">Làm mới</button></div><p id="statusMessage" class="status-message" role="status"></p></form></section>
-<section class="panel"><h2>Truyện đã lưu online</h2><p class="muted">Chọn Sửa để cập nhật thông tin hoặc thêm chương. Xóa sẽ xóa truyện cùng danh sách chương của truyện đó.</p><div id="adminList"><p class="muted">Đang tải...</p></div></section></div></section></main><footer class="footer">MÊ TRUYỆN · Chỉ đăng nội dung bạn có quyền sử dụng.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/db.js"></script><script src="assets/js/admin.js"></script></body></html>
+\<!doctype html>
+
+\<html lang="vi">
+\<head>
+&#x20; \<meta charset="utf-8">
+&#x20; \<meta name="viewport" content="width=device-width,initial-scale=1">
+&#x20; \<meta name="theme-color" content="#0b0b0d">
+
+&#x20; \<title>Quản trị — Mê Truyện\</title>
+
+&#x20; \<link rel="stylesheet" href="assets/css/style.css">
+
+&#x20; \<style>
+&#x20;   .admin-wrap {
+&#x20;     max-width: 1100px;
+&#x20;   }
+
+&#x20;   .admin-grid {
+&#x20;     display: grid;
+&#x20;     grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+&#x20;     gap: 20px;
+&#x20;   }
+
+&#x20;   .admin-login {
+&#x20;     max-width: 480px;
+&#x20;     margin: 24px auto;
+&#x20;   }
+
+&#x20;   .admin-item {
+&#x20;     display: flex;
+&#x20;     align-items: center;
+&#x20;     justify-content: space-between;
+&#x20;     gap: 12px;
+&#x20;     padding: 14px 0;
+&#x20;     border-bottom: 1px solid var(--line, #333);
+&#x20;   }
+
+&#x20;   .admin-item small {
+&#x20;     display: block;
+&#x20;     color: var(--muted, #aaa);
+&#x20;     margin-top: 5px;
+&#x20;   }
+
+&#x20;   .admin-actions {
+&#x20;     display: flex;
+&#x20;     gap: 8px;
+&#x20;     flex-wrap: wrap;
+&#x20;   }
+
+&#x20;   .admin-actions button {
+&#x20;     cursor: pointer;
+&#x20;   }
+
+&#x20;   .hidden {
+&#x20;     display: none !important;
+&#x20;   }
+
+&#x20;   .chapter-editor {
+&#x20;     border: 1px solid var(--line, #333);
+&#x20;     border-radius: 12px;
+&#x20;     padding: 12px;
+&#x20;     margin: 12px 0;
+&#x20;   }
+
+&#x20;   .chapter-editor h3 {
+&#x20;     margin: 0 0 8px;
+&#x20;   }
+
+&#x20;   .danger {
+&#x20;     background: #7d2038 !important;
+&#x20;     color: #fff !important;
+&#x20;   }
+
+&#x20;   .admin-note {
+&#x20;     font-size: .92rem;
+&#x20;     color: var(--muted, #aaa);
+&#x20;     line-height: 1.7;
+&#x20;   }
+
+&#x20;   .story-textarea {
+&#x20;     min-height: 320px;
+&#x20;     line-height: 1.9;
+&#x20;     resize: vertical;
+&#x20;     white-space: pre-wrap;
+&#x20;   }
+
+&#x20;   .chapter-details {
+&#x20;     margin: 16px 0;
+&#x20;     padding: 14px;
+&#x20;     border: 1px solid var(--line, #333);
+&#x20;     border-radius: 12px;
+&#x20;   }
+
+&#x20;   .chapter-details summary {
+&#x20;     cursor: pointer;
+&#x20;     font-weight: 600;
+&#x20;   }
+
+&#x20;   .chapter-details-content {
+&#x20;     margin-top: 16px;
+&#x20;   }
+
+&#x20;   .admin-wrap input,
+&#x20;   .admin-wrap textarea,
+&#x20;   .admin-wrap select {
+&#x20;     max-width: 100%;
+&#x20;     box-sizing: border-box;
+&#x20;   }
+
+&#x20;   @media (max-width: 520px) {
+&#x20;     .admin-grid {
+&#x20;       grid-template-columns: minmax(0, 1fr);
+&#x20;     }
+
+&#x20;     .admin-item {
+&#x20;       align-items: flex-start;
+&#x20;       flex-direction: column;
+&#x20;     }
+&#x20;   }
+&#x20; \</style>
+
+\</head>
+
+\<body>
+
+&#x20; \<!-- THANH ĐIỀU HƯỚNG -->
+
+&#x20; \<header class="topbar">
+&#x20;   \<a class="brand" href="index.html">
+&#x20;     MÊ \<span>TRUYỆN\</span>
+&#x20;   \</a>
+
+```
+<nav>
+  <a href="index.html">← Xem website</a>
+</nav>
+```
+
+&#x20; \</header>
+
+&#x20; \<main class="wrap admin-wrap">
+
+```
+<span class="eyebrow">QUẢN LÝ NỘI DUNG</span>
+
+<h1>Quản trị thư viện</h1>
+
+<!-- ĐĂNG NHẬP -->
+<section id="loginPanel" class="panel admin-login">
+
+  <h2>Đăng nhập quản trị</h2>
+
+  <p class="muted">
+    Đăng nhập bằng tài khoản đã tạo trong Supabase Authentication.
+  </p>
+
+  <form id="loginForm">
+
+    <label for="email">Email</label>
+
+    <input
+      id="email"
+      type="email"
+      autocomplete="username"
+      required
+      placeholder="email@example.com"
+    >
+
+    <label for="password">Mật khẩu</label>
+
+    <input
+      id="password"
+      type="password"
+      autocomplete="current-password"
+      required
+      placeholder="Mật khẩu Supabase"
+    >
+
+    <div class="btn-row">
+      <button class="btn primary" type="submit">
+        Đăng nhập
+      </button>
+    </div>
+
+    <p
+      id="loginMessage"
+      class="status-message"
+      role="status"
+    ></p>
+
+  </form>
+</section>
+
+<!-- KHU VỰC QUẢN TRỊ -->
+<section id="adminPanel" class="hidden">
+
+  <div class="notice">
+    Dữ liệu được lưu trực tiếp trên Supabase và có thể hiển thị
+    trên website sau khi tải lại. Bạn có thể đăng truyện chữ mà
+    không cần ảnh chương. Chỉ đăng nội dung bạn sở hữu hoặc được cấp phép.
+  </div>
+
+  <div class="btn-row">
+
+    <span id="signedInAs" class="muted"></span>
+
+    <button
+      id="logoutBtn"
+      class="btn secondary"
+      type="button"
+    >
+      Đăng xuất
+    </button>
+
+    <button
+      id="refreshBtn"
+      class="btn secondary"
+      type="button"
+    >
+      Tải lại thư viện
+    </button>
+
+  </div>
+
+  <div class="admin-grid">
+
+    <!-- BIỂU MẪU THÊM VÀ SỬA TRUYỆN -->
+    <section class="panel">
+
+      <h2 id="formTitle">Thêm truyện mới</h2>
+
+      <form id="storyForm">
+
+        <input id="editId" type="hidden">
+
+        <!-- THÔNG TIN TRUYỆN -->
+
+        <label for="title">Tên truyện *</label>
+
+        <input
+          id="title"
+          required
+          maxlength="160"
+          placeholder="Ví dụ: Mùa Đông Năm Ấy, Anh Yêu Em"
+        >
+
+        <label for="author">Tác giả</label>
+
+        <input
+          id="author"
+          placeholder="Tên tác giả"
+        >
+
+        <label for="genres">
+          Thể loại (phân cách bằng dấu phẩy)
+        </label>
+
+        <input
+          id="genres"
+          value="BL, Đam mỹ, Hàn Quốc"
+          placeholder="BL, Đam mỹ, Hiện đại, Tổng tài"
+        >
+
+        <label for="status">Trạng thái</label>
+
+        <select id="status">
+          <option>Đang cập nhật</option>
+          <option>Hoàn thành</option>
+          <option>Tạm ngưng</option>
+        </select>
+
+        <label for="coverImage">URL ảnh bìa</label>
+
+        <input
+          id="coverImage"
+          type="url"
+          placeholder="https://..."
+        >
+
+        <label for="description">Giới thiệu truyện</label>
+
+        <textarea
+          id="description"
+          rows="5"
+          placeholder="Nhập phần giới thiệu, tóm tắt cốt truyện..."
+        ></textarea>
+
+        <hr>
+
+        <!-- THÊM CHƯƠNG TRUYỆN CHỮ -->
+
+        <h3>Thêm chương truyện</h3>
+
+        <p class="admin-note">
+          Nhập tên chương và nội dung truyện vào biểu mẫu bên dưới.
+          Nếu đăng truyện chữ, bạn không cần nhập URL ảnh.
+        </p>
+
+        <label for="chapterTitle">Tên chương</label>
+
+        <input
+          id="chapterTitle"
+          value="Chương 1"
+          placeholder="Ví dụ: Chương 1 - Cuộc gặp gỡ"
+        >
+
+        <label for="chapterText">Nội dung truyện chữ</label>
+
+        <textarea
+          id="chapterText"
+          class="story-textarea"
+          rows="16"
+          placeholder="Dán toàn bộ nội dung chương truyện vào đây..."
+        ></textarea>
+
+        <!-- ẢNH CHƯƠNG KHÔNG BẮT BUỘC -->
+
+        <details class="chapter-details">
+
+          <summary>
+            Tùy chọn: Thêm ảnh cho chương
+          </summary>
+
+          <div class="chapter-details-content">
+
+            <label for="chapterImages">
+              URL ảnh chương (mỗi dòng một URL)
+            </label>
+
+            <textarea
+              id="chapterImages"
+              rows="5"
+              placeholder="https://example.com/001.jpg&#10;https://example.com/002.jpg"
+            ></textarea>
+
+            <p class="admin-note">
+              Phần này dành cho truyện tranh hoặc chương có ảnh minh họa.
+              Truyện chữ thông thường có thể bỏ qua.
+            </p>
+
+          </div>
+
+        </details>
+
+        <p class="admin-note">
+          Khi sửa truyện, thông tin truyện sẽ được cập nhật.
+          Nếu muốn sửa nội dung chương cũ, hãy chọn chương tương ứng
+          trong danh sách chương hiện có. Những chương khác được giữ nguyên.
+        </p>
+
+        <!-- NÚT LƯU -->
+
+        <div class="btn-row">
+
+          <button
+            class="btn primary"
+            type="submit"
+          >
+            Lưu lên Supabase
+          </button>
+
+          <button
+            class="btn secondary"
+            type="button"
+            id="resetForm"
+          >
+            Làm mới
+          </button>
+
+        </div>
+
+        <p
+          id="statusMessage"
+          class="status-message"
+          role="status"
+        ></p>
+
+      </form>
+
+    </section>
+
+    <!-- DANH SÁCH TRUYỆN ĐÃ LƯU -->
+    <section class="panel">
+
+      <h2>Truyện đã lưu online</h2>
+
+      <p class="muted">
+        Chọn Sửa để cập nhật thông tin truyện hoặc quản lý chương.
+        Xóa sẽ xóa truyện cùng danh sách chương của truyện đó.
+      </p>
+
+      <div id="adminList">
+        <p class="muted">Đang tải...</p>
+      </div>
+
+    </section>
+
+  </div>
+
+</section>
+```
+
+&#x20; \</main>
+
+&#x20; \<!-- CHÂN TRANG -->
+
+&#x20; \<footer class="footer">
+&#x20;   MÊ TRUYỆN · Chỉ đăng nội dung bạn có quyền sử dụng.
+&#x20; \</footer>
+
+&#x20; \<!-- THƯ VIỆN SUPABASE -->
+
+&#x20; \<script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)">\</script>
+
+&#x20; \<!-- CẤU HÌNH SUPABASE HIỆN TẠI -->
+
+&#x20; \<script src="assets/js/db.js">\</script>
+
+&#x20; \<!-- CHỨC NĂNG QUẢN TRỊ HIỆN TẠI -->
+
+&#x20; \<script src="assets/js/admin.js">\</script>
+
+\</body> \</html>
