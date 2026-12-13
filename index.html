@@ -17,13 +17,9 @@
   --white: #fff;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -32,18 +28,9 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
 
 .site {
   width: 96%;
@@ -75,9 +62,7 @@ button {
   letter-spacing: -.7px;
 }
 
-.logo span {
-  color: #ffd8dc;
-}
+.logo span { color: #ffd8dc; }
 
 .nav {
   display: flex;
@@ -88,14 +73,8 @@ button {
   font-weight: bold;
 }
 
-.nav a {
-  padding: 10px 0;
-  white-space: nowrap;
-}
-
-.nav a:hover {
-  color: #ffe0e3;
-}
+.nav a { padding: 10px 0; white-space: nowrap; }
+.nav a:hover { color: #ffe0e3; }
 
 /* Ô TÌM KIẾM */
 
@@ -112,9 +91,7 @@ button {
   color: #222;
 }
 
-.search:focus-within {
-  outline: 2px solid #ffb4bc;
-}
+.search:focus-within { outline: 2px solid #ffb4bc; }
 
 .search input {
   width: 100%;
@@ -258,14 +235,8 @@ button {
   padding: 11px 25px;
 }
 
-.primary:hover {
-  background: var(--red-hover);
-}
-
-.primary:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
+.primary:hover { background: var(--red-hover); }
+.primary:disabled { opacity: .6; cursor: not-allowed; }
 
 .arrow {
   position: absolute;
@@ -281,13 +252,8 @@ button {
   font-size: 27px;
 }
 
-.arrow.left {
-  left: 15px;
-}
-
-.arrow.right {
-  right: 15px;
-}
+.arrow.left { left: 15px; }
+.arrow.right { right: 15px; }
 
 /* KHU VỰC TRUYỆN */
 
@@ -305,15 +271,9 @@ button {
   margin-bottom: 22px;
 }
 
-.section-head h2 {
-  margin: 0;
-  font-size: 23px;
-}
+.section-head h2 { margin: 0; font-size: 23px; }
 
-.daytabs {
-  display: flex;
-  gap: 14px;
-}
+.daytabs { display: flex; gap: 14px; }
 
 .daytabs button {
   border: none;
@@ -367,10 +327,7 @@ button {
   align-items: start;
 }
 
-.book {
-  min-width: 0;
-  cursor: pointer;
-}
+.book { min-width: 0; cursor: pointer; }
 
 .cover {
   aspect-ratio: .72;
@@ -416,16 +373,6 @@ button {
   text-transform: uppercase;
   text-shadow: 0 2px 5px #000c;
   overflow-wrap: anywhere;
-}
-
-.cover-mark {
-  position: absolute;
-  z-index: 2;
-  bottom: 9px;
-  left: 5px;
-  right: 5px;
-  font-size: 8px;
-  letter-spacing: 1px;
 }
 
 .bookmark {
@@ -486,9 +433,7 @@ button {
   background: #000c;
 }
 
-.modal.open {
-  display: flex;
-}
+.modal.open { display: flex; }
 
 .reader {
   width: 100%;
@@ -508,9 +453,7 @@ button {
   gap: 12px;
 }
 
-.reader h2 {
-  margin: 8px 0;
-}
+.reader h2 { margin: 8px 0; }
 
 .reader-text {
   line-height: 1.9;
@@ -518,10 +461,7 @@ button {
   overflow-wrap: anywhere;
 }
 
-.reader select {
-  max-width: 100%;
-  padding: 8px;
-}
+.reader select { max-width: 100%; padding: 8px; }
 
 .reader-controls {
   display: flex;
@@ -552,9 +492,7 @@ button {
 /* GIAO DIỆN ĐIỆN THOẠI */
 
 @media (max-width: 760px) {
-  .site {
-    width: 100%;
-  }
+  .site { width: 100%; }
 
   .topbar {
     gap: 12px;
@@ -562,9 +500,7 @@ button {
     flex-wrap: wrap;
   }
 
-  .logo {
-    font-size: 19px;
-  }
+  .logo { font-size: 19px; }
 
   .nav {
     order: 3;
@@ -579,9 +515,7 @@ button {
     min-width: 120px;
   }
 
-  .hero {
-    height: 310px;
-  }
+  .hero { height: 310px; }
 
   .hero-copy {
     left: 8%;
@@ -589,10 +523,7 @@ button {
     padding: 18px;
   }
 
-  .hero-shape {
-    width: 125px;
-    height: 220px;
-  }
+  .hero-shape { width: 125px; height: 220px; }
 
   .hero-shape:nth-child(2) {
     width: 100px;
@@ -604,9 +535,7 @@ button {
     height: 250px;
   }
 
-  .catalog {
-    padding: 26px 5% 36px;
-  }
+  .catalog { padding: 26px 5% 36px; }
 
   .section-head {
     align-items: flex-start;
@@ -618,9 +547,7 @@ button {
     gap: 22px 13px;
   }
 
-  .cover-title {
-    font-size: 16px;
-  }
+  .cover-title { font-size: 16px; }
 }
 
 @media (max-width: 420px) {
@@ -630,18 +557,14 @@ button {
     padding: 14px;
   }
 
-  .hero h1 {
-    font-size: 27px;
-  }
+  .hero h1 { font-size: 27px; }
 
   .hero p {
     -webkit-line-clamp: 3;
     font-size: 11px;
   }
 
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -767,12 +690,19 @@ button {
 "use strict";
 
 /* =========================================
-   DỮ LIỆU VÀ TRẠNG THÁI
+   CẤU HÌNH SUPABASE
    ========================================= */
 
 const stories = [];
-const SUPABASE_URL = "https://iakxnxgsrvhdoykyfcyo.supabase.co";
-const SUPABASE_KEY = "sb_publishable_tOCsx5DNio-a-MJ7MCmgyA_ut_qua6b";
+
+const SUPABASE_URL =
+  "https://iakxnxgsrvhdoykyfcyo.supabase.co";
+
+/* Đây là Publishable key của dự án hiện tại.
+   Không thay bằng Secret key hoặc service_role. */
+const SUPABASE_KEY =
+  "sb_publishable_tOCsx5DNio-a-MJ7MCmgyA_ut_qua6b";
+
 let genre = "Tất cả";
 let sort = "new";
 let current = null;
@@ -780,9 +710,16 @@ let chapterNum = 1;
 let fontSize = 16;
 let heroIndex = 0;
 
+/* =========================================
+   TRUYỆN ĐÃ LƯU TRÊN TRÌNH DUYỆT
+   ========================================= */
+
 function loadSaved() {
   try {
-    const value = JSON.parse(localStorage.getItem("meTruyenSaved") || "[]");
+    const value = JSON.parse(
+      localStorage.getItem("meTruyenSaved") || "[]"
+    );
+
     return new Set(Array.isArray(value) ? value : []);
   } catch {
     return new Set();
@@ -791,23 +728,36 @@ function loadSaved() {
 
 const saved = loadSaved();
 
-/* LƯỢT XEM CHUNG TRÊN SUPABASE */
+/* =========================================
+   LƯỢT XEM CHUNG TRÊN SUPABASE
+   ========================================= */
+
 const sharedViewCounts = {};
 
+function supabaseHeaders() {
+  return {
+    "apikey": SUPABASE_KEY,
+    "Authorization": "Bearer " + SUPABASE_KEY,
+    "Content-Type": "application/json"
+  };
+}
+
+/* Tải số lượt xem của tất cả truyện */
 async function loadSharedViewCounts() {
   try {
     const response = await fetch(
-      SUPABASE_URL + "/rest/v1/story_views?select=story_id,views",
+      SUPABASE_URL +
+        "/rest/v1/story_views?select=story_id,views",
       {
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": "Bearer " + SUPABASE_KEY
-        }
+        method: "GET",
+        headers: supabaseHeaders()
       }
     );
 
     if (!response.ok) {
-      throw new Error("Không tải được lượt xem chung");
+      throw new Error(
+        "Không tải được lượt xem: " + await response.text()
+      );
     }
 
     const rows = await response.json();
@@ -820,29 +770,32 @@ async function loadSharedViewCounts() {
       sharedViewCounts[String(row.story_id)] =
         Number(row.views) || 0;
     });
+
+    console.log("Đã tải lượt xem chung:", sharedViewCounts);
   } catch (error) {
     console.error("Lỗi tải lượt xem chung:", error);
   }
 }
 
+/* Tổng lượt xem hiển thị */
 function getViews(story) {
   return (Number(story.views) || 0) +
     (Number(sharedViewCounts[String(story.id)]) || 0);
 }
 
+/* Tăng lượt xem trong cơ sở dữ liệu dùng chung */
 async function increaseViews(story) {
+  if (!story || story.id == null) return;
+
   const id = String(story.id);
 
   try {
     const response = await fetch(
-      SUPABASE_URL + "/rest/v1/rpc/increment_story_view",
+      SUPABASE_URL +
+        "/rest/v1/rpc/increment_story_view",
       {
         method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": "Bearer " + SUPABASE_KEY,
-          "Content-Type": "application/json"
-        },
+        headers: supabaseHeaders(),
         body: JSON.stringify({
           p_story_id: id
         })
@@ -850,14 +803,18 @@ async function increaseViews(story) {
     );
 
     if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(errorText);
+      throw new Error(
+        "Không tăng được lượt xem: " + await response.text()
+      );
     }
 
     const total = await response.json();
+
     sharedViewCounts[id] = Number(total) || 0;
 
     render();
+
+    console.log("Lượt xem chung của truyện " + id + ":", total);
   } catch (error) {
     console.error("Lỗi cập nhật lượt xem:", error);
   }
@@ -877,12 +834,7 @@ function escapeHTML(value) {
   }[char]));
 }
 
-/*
-  Chuẩn hóa chữ để tìm kiếm không dấu.
-  Ví dụ:
-  "Mùa Đông Năm Ấy" -> "mua dong nam ay"
-  "Đam Mỹ" -> "dam my"
-*/
+/* Chuẩn hóa chữ để tìm kiếm không dấu */
 function normalizeText(value) {
   return String(value ?? "")
     .normalize("NFD")
@@ -911,14 +863,13 @@ function getStoryText(story) {
     story.description,
     story.summary,
     story.synopsis,
-    story.tags,
     tags,
     chapters
   ].join(" "));
 }
 
 /* =========================================
-   HIỂN THỊ THẺ TRUYỆN
+   THẺ TRUYỆN
    ========================================= */
 
 function card(story) {
@@ -945,7 +896,7 @@ function card(story) {
   return `
     <article
       class="book"
-      data-id="${story.id}"
+      data-id="${escapeHTML(story.id)}"
       tabindex="0"
       role="button"
       aria-label="Đọc ${escapeHTML(story.title)}"
@@ -974,6 +925,10 @@ function card(story) {
 
       <div class="meta">
         ${escapeHTML(story.genre)} · ${story.chapters} chương
+        <br>
+        <span style="display:inline-block;margin-top:5px;color:#bbb">
+          👁 ${getViews(story).toLocaleString("vi-VN")} lượt xem
+        </span>
       </div>
     </article>
   `;
@@ -986,12 +941,6 @@ function card(story) {
 function render() {
   const input = document.getElementById("search");
   const query = normalizeText(input.value);
-
-  /*
-    Chia từ khóa thành các từ riêng biệt.
-    Ví dụ: "mua dong nam ay"
-    Các từ đều phải xuất hiện trong thông tin truyện.
-  */
   const keywords = query.split(" ").filter(Boolean);
 
   let list = stories.filter(story => {
@@ -1008,11 +957,9 @@ function render() {
     return matchesGenre && matchesSearch;
   });
 
-  /* Sắp xếp kết quả */
+  /* Sắp xếp danh sách */
   if (sort === "popular") {
-    list.sort((a, b) =>
-      (Number(b.views) || 0) - (Number(a.views) || 0)
-    );
+    list.sort((a, b) => getViews(b) - getViews(a));
   } else if (sort === "az") {
     list.sort((a, b) =>
       String(a.title || "").localeCompare(
@@ -1026,7 +973,6 @@ function render() {
     );
   }
 
-  /* Chỉ hiện truyện đã lưu khi bật bộ lọc */
   if (document.body.classList.contains("saved-only")) {
     list = list.filter(story => saved.has(story.id));
   }
@@ -1049,9 +995,7 @@ function render() {
     `;
   } else if (document.body.classList.contains("saved-only")) {
     grid.innerHTML = `
-      <div class="empty">
-        Bạn chưa có truyện nào được lưu.
-      </div>
+      <div class="empty">Bạn chưa có truyện nào được lưu.</div>
     `;
   } else {
     grid.innerHTML = `
@@ -1067,15 +1011,21 @@ function render() {
    ========================================= */
 
 function openReader(id) {
-  current = stories.find(story => story.id === id);
+  current = stories.find(story => String(story.id) === String(id));
 
   if (!current) return;
+
+  /* Tăng lượt xem chung một lần khi mở truyện */
+  increaseViews(current);
 
   chapterNum = 1;
 
   document.getElementById("readerTitle").textContent = current.title;
 
-  const chapterCount = Math.max(1, Number(current.chapters) || 1);
+  const chapterCount = Math.max(
+    1,
+    Number(current.chapters) || 1
+  );
 
   document.getElementById("chapter").innerHTML =
     Array.from(
@@ -1091,7 +1041,7 @@ function openReader(id) {
   try {
     localStorage.setItem("meTruyenLast", String(id));
   } catch (error) {
-    console.warn("Không lưu được chương gần nhất:", error);
+    console.warn("Không lưu được truyện gần nhất:", error);
   }
 }
 
@@ -1099,7 +1049,6 @@ function showChapter() {
   if (!current) return;
 
   const chapterSelect = document.getElementById("chapter");
-
   chapterSelect.value = String(chapterNum);
 
   const chapterTexts = Array.isArray(current.chapterTexts)
@@ -1119,7 +1068,7 @@ function showChapter() {
     chapterNum <= 1;
 
   document.getElementById("nextChapter").disabled =
-    chapterNum >= current.chapters;
+    chapterNum >= (Number(current.chapters) || 1);
 }
 
 /* =========================================
@@ -1140,16 +1089,13 @@ function performSearch() {
   });
 }
 
-/* Tìm ngay khi người dùng nhập */
 searchInput.addEventListener("input", () => {
   document.body.classList.remove("saved-only");
   render();
 });
 
-/* Bấm kính lúp */
 searchButton.addEventListener("click", performSearch);
 
-/* Nhấn Enter để tìm */
 searchInput.addEventListener("keydown", event => {
   if (event.key === "Enter") {
     event.preventDefault();
@@ -1212,7 +1158,7 @@ document.getElementById("grid").addEventListener("click", event => {
   const book = event.target.closest(".book");
 
   if (book) {
-    openReader(Number(book.dataset.id));
+    openReader(book.dataset.id);
   }
 });
 
@@ -1221,7 +1167,7 @@ document.getElementById("grid").addEventListener("keydown", event => {
 
   if (book && (event.key === "Enter" || event.key === " ")) {
     event.preventDefault();
-    openReader(Number(book.dataset.id));
+    openReader(book.dataset.id);
   }
 });
 
@@ -1253,7 +1199,11 @@ document.getElementById("chapter").addEventListener("change", event => {
 document.getElementById("nextChapter").addEventListener("click", () => {
   if (!current) return;
 
-  chapterNum = Math.min(current.chapters, chapterNum + 1);
+  chapterNum = Math.min(
+    Number(current.chapters) || 1,
+    chapterNum + 1
+  );
+
   showChapter();
 });
 
@@ -1302,7 +1252,8 @@ function setHero() {
     String(story.title || "TRUYỆN HAY").toUpperCase();
 
   document.getElementById("heroDesc").textContent =
-    story.desc || story.description || "Khám phá câu chuyện này ngay hôm nay.";
+    story.desc || story.description ||
+    "Khám phá câu chuyện này ngay hôm nay.";
 
   document.getElementById("heroRead").textContent = "Đọc ngay";
   document.getElementById("heroRead").disabled = false;
@@ -1323,18 +1274,21 @@ document.getElementById("next").addEventListener("click", () => {
 });
 
 /* =========================================
-   TẢI TRUYỆN TỪ stories.json
+   TẢI TRUYỆN VÀ LƯỢT XEM
    ========================================= */
 
-fetch("./stories.json", { cache: "no-store" })
-  .then(response => {
+async function loadWebsite() {
+  try {
+    const response = await fetch("./stories.json", {
+      cache: "no-store"
+    });
+
     if (!response.ok) {
       throw new Error("Không tải được stories.json");
     }
 
-    return response.json();
-  })
-  .then(data => {
+    const data = await response.json();
+
     if (!Array.isArray(data)) {
       throw new Error("stories.json phải chứa một mảng truyện");
     }
@@ -1349,7 +1303,7 @@ fetch("./stories.json", { cache: "no-store" })
 
         return {
           ...story,
-          id: Number(story.id) || Date.now() + index,
+          id: story.id ?? String(index + 1),
           title: String(story.title || "Truyện chưa đặt tên"),
           author: String(story.author || ""),
           genre: String(story.genre || "Chưa phân loại"),
@@ -1365,11 +1319,14 @@ fetch("./stories.json", { cache: "no-store" })
       })
     );
 
+    await loadSharedViewCounts();
+
     setHero();
     render();
-  })
-  .catch(error => {
-    console.error("Lỗi tải dữ liệu truyện:", error);
+
+    console.log("Đã tải website Mê Truyện.");
+  } catch (error) {
+    console.error("Lỗi tải dữ liệu:", error);
 
     document.getElementById("grid").innerHTML = `
       <div class="empty">
@@ -1380,7 +1337,10 @@ fetch("./stories.json", { cache: "no-store" })
     `;
 
     setHero();
-  });
+  }
+}
+
+loadWebsite();
 </script>
 </body>
 </html>
