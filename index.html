@@ -791,6 +791,78 @@ function loadSaved() {
 
 const saved = loadSaved();
 
+/* LƯỢT XEM CHUNG TRÊN SUPABASE */
+const sharedViewCounts = {};
+
+async function loadSharedViewCounts() {
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/story_views?select=story_id,views",
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Không tải được lượt xem chung");
+    }
+
+    const rows = await response.json();
+
+    Object.keys(sharedViewCounts).forEach(id => {
+      delete sharedViewCounts[id];
+    });
+
+    rows.forEach(row => {
+      sharedViewCounts[String(row.story_id)] =
+        Number(row.views) || 0;
+    });
+  } catch (error) {
+    console.error("Lỗi tải lượt xem chung:", error);
+  }
+}
+
+function getViews(story) {
+  return (Number(story.views) || 0) +
+    (Number(sharedViewCounts[String(story.id)]) || 0);
+}
+
+async function increaseViews(story) {
+  const id = String(story.id);
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/rpc/increment_story_view",
+      {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          p_story_id: id
+        })
+      }
+    );
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(errorText);
+    }
+
+    const total = await response.json();
+    sharedViewCounts[id] = Number(total) || 0;
+
+    render();
+  } catch (error) {
+    console.error("Lỗi cập nhật lượt xem:", error);
+  }
+}
+
 /* =========================================
    HÀM HỖ TRỢ
    ========================================= */
