@@ -440,5 +440,24 @@ document.getElementById("next").onclick = () => {
 setHero();
 render();
 </script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCoX71ihdNsUCcyzBizSP3L6Iq2q9U84-A",
+    authDomain: "me-truyen-d1c97.firebaseapp.com",
+    projectId: "me-truyen-d1c97",
+    storageBucket: "me-truyen-d1c97.firebasestorage.app",
+    messagingSenderId: "398645662482",
+    appId: "1:398645662482:web:4063260f3e86a58c2419cb"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+</script>
 </body>
 </html>
