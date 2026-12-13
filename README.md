@@ -30,3 +30,10 @@ Bản này lưu bản nháp trong localStorage của trình duyệt đang dùng.
 - Ảnh chương cần URL trực tiếp, truy cập công khai qua HTTPS.
 - Chỉ đăng truyện/ảnh mà bạn sở hữu hoặc có quyền phân phối.
 - Không nhập mật khẩu, service-role key hoặc khóa bí mật vào JavaScript phía trình duyệt.
+
+## Kết nối Supabase (quản lý online)
+- Cấu hình URL và publishable key trong `assets/js/db.js`.
+- Chạy nội dung `SUPABASE-SETUP.sql` trong Supabase SQL Editor để tài khoản quản trị có thể xác minh quyền của chính mình.
+- Tài khoản phải được tạo trong Supabase Authentication và UID phải được thêm vào `public.admin_users`.
+- Mở `admin.html` để đăng nhập, thêm/sửa/xóa truyện. Dữ liệu truyện được lưu ở bảng `public.stories`; trang chủ, trang chi tiết, tìm kiếm và trình đọc tải dữ liệu từ Supabase trước, sau đó mới dự phòng `stories.json` nếu kết nối thất bại.
+- Chỉ dùng publishable key ở trình duyệt. Tuyệt đối không đưa secret/service_role key vào GitHub Pages.
