@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mê Truyện - Đọc truyện online</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eee;font-family:Arial,sans-serif;color:white}
+.site{max-width:1100px;margin:20px auto;background:#050505;min-height:100vh;box-shadow:0 2px 12px #aaa}
+header{background:#c90012;padding:15px 25px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;white-space:nowrap}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:12px;font-weight:bold}
+nav a:hover{border-bottom:2px solid white;padding-bottom:5px}
+.search{margin-left:auto;display:flex;background:white;border-radius:25px;padding:8px 12px}
+.search input{border:0;outline:none;width:190px;max-width:100%}
+.search button{border:0;background:white;color:#c90012;cursor:pointer}
+.hero{height:340px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(120deg,#53121c,#dc4931,#f4bd5b,#283d61)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 35px,#ffffff18 36px 39px)}
+.hero-copy{position:relative;margin-left:17%;padding:25px;background:#ffffffdf;color:#111;width:420px;max-width:70%}
+.hero-copy small{font-weight:bold;color:#555}
+.hero-copy h1{font-size:44px;margin:10px 0}
+.hero-copy p{font-size:13px;line-height:1.6;color:#555}
+button.read{background:#c90012;color:white;border:0;padding:11px 30px;cursor:pointer;font-weight:bold}
+.arrow{position:absolute;top:45%;border:0;border-radius:50%;background:#c90012;color:white;font-size:25px;width:45px;height:45px;cursor:pointer}
+.left{left:15px}.right{right:15px}
+main{padding:30px 6%;background:#050505}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+h2{font-size:23px}
+.sort button,.genres button{background:transparent;border:0;color:#ddd;padding:8px;cursor:pointer}
+.sort button.active{border-bottom:3px solid #c90012;color:white}
+.genres{display:flex;gap:8px;overflow-x:auto;padding:10px 0 24px}
+.genres button{white-space:nowrap;border:1px solid #333;border-radius:20px;background:#151515}
+.genres button.active,.genres button:hover{background:#c90012;border-color:#c90012}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:25px 20px}
+.book{cursor:pointer;min-width:0}
+.cover{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--a),var(--b));border:1px solid #444}
+.cover:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff55}
+.cover strong{font-size:22px;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 2px 5px #000;z-index:1}
+.cover small{position:absolute;bottom:10px;font-size:9px;letter-spacing:2px}
+  .book h3{font-size:12px;margin:9px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book p{font-size:10px;color:#aaa;margin:0}
+footer{padding:25px;background:#111;color:#999;font-size:12px}
+.reader{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:15px}
+.reader.show{display:flex}
+.reader-box{background:#fffaf0;color:#222;padding:25px;max-width:700px;width:100%;max-height:90vh;overflow:auto;line-height:1.9}
+.reader-box button{padding:9px 15px;cursor:pointer}
+.close{float:right}
+@media(max-width:750px){
+.site{margin:0}
+header{padding:14px;gap:15px}
+nav{order:3;width:100%;gap:15px}
+.search{margin-left:auto;max-width:100%}
+.hero{height:300px}
+.hero-copy{margin-left:8%;max-width:75%;padding:18px}
+.hero-copy h1{font-size:32px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+.cover strong{font-size:17px}
+main{padding:20px 4%}
+}
+@media(max-width:400px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.search input{width:120px}
+}
+</style>
+</head>
+
+<body>
+<div class="site">
+
+<header>
+<div class="logo">MÊ TRUYỆN</div>
+
+<nav>
+<a href="#">Trang chủ</a>
+<a href="#truyen">Mới cập nhật</a>
+<a href="#truyen">Phổ biến</a>
+<a href="#theloai">Thể loại</a>
+</nav>
+
+<div class="search">
+<input id="search" placeholder="Tìm tên truyện...">
+<button onclick="render()">⌕</button>
+</div>
+</header>
+
+<section class="hero">
+<button class="arrow left" onclick="changeHero(-1)">‹</button>
+
+<div class="hero-copy">
+<small>TRUYỆN ĐƯỢC ĐỀ XUẤT</small>
+<h1 id="heroTitle">THẾ GIỚI TRUYỆN</h1>
+<p id="heroDesc">Khám phá những câu chuyện hấp dẫn với nhiều thể loại khác nhau.</p>
+<button class="read" onclick="openBook(heroBook)">ĐỌC NGAY</button>
+</div>
+
+<button class="arrow right" onclick="changeHero(1)">›</button>
+</section>
+
+<main id="truyen">
+<div class="heading">
+<h2>Truyện mới cập nhật</h2>
+<div class="sort">
+<button class="active" onclick="setSort('new',this)">Mới nhất</button>
+<button onclick="setSort('popular',this)">Phổ biến</button>
+<button onclick="setSort('az',this)">A–Z</button>
+</div>
+</div>
+
+<div class="genres" id="theloai">
+<button class="active" onclick="setGenre('Tất cả',this)">Tất cả</button>
+<button onclick="setGenre('Ngôn tình',this)">Ngôn tình</button>
+<button onclick="setGenre('Đam mỹ',this)">Đam mỹ / BL</button>
+<button onclick="setGenre('Bách hợp',this)">Bách hợp / GL</button>
+<button onclick="setGenre('Tiên hiệp',this)">Tiên hiệp</button>
+<button onclick="setGenre('Kiếm hiệp',this)">Kiếm hiệp</button>
+<button onclick="setGenre('Xuyên không',this)">Xuyên không</button>
+<button onclick="setGenre('Trọng sinh',this)">Trọng sinh</button>
+<button onclick="setGenre('Học đường',this)">Học đường</button>
+<button onclick="setGenre('Trinh thám',this)">Trinh thám</button>
+<button onclick="setGenre('Kinh dị',this)">Kinh dị</button>
+<button onclick="setGenre('Hài hước',this)">Hài hước</button>
+<button onclick="setGenre('Phiêu lưu',this)">Phiêu lưu</button>
+</div>
+
+<div class="grid" id="grid"></div>
+</main>
+
+<footer>
+<strong>MÊ TRUYỆN</strong><br>
+Không gian đọc truyện dành cho mọi người.<br>
+Nội dung mẫu có thể thay bằng truyện được phép đăng tải.
+</footer>
+</div>
+
+<div class="reader" id="reader">
+<div class="reader-box">
+<button class="close" onclick="closeReader()">Đóng ✕</button>
+<h2 id="readerName"></h2>
+<select id="chapter" onchange="showChapter()"></select>
+<hr>
+<div id="chapterText"></div>
+<br>
+<button onclick="prevChapter()">← Chương trước</button>
+<button onclick="nextChapter()">Chương tiếp →</button>
+</div>
+</div>
+
+<script>
+const books=[
+["Hành Trình Phía Trước","Phiêu lưu","#182c57","#e56a39",28],
+["Mùa Hè Năm Ấy","Ngôn tình","#f5a6a0","#843e63",46],
+["Kiếm Khách Vô Danh","Kiếm hiệp","#202b30","#a98b60",39],
+["Sau Khi Trọng Sinh","Trọng sinh","#55263e","#db8d9c",52],
+["Bí Mật Sau Cánh Cửa","Trinh thám","#172c38","#668c9a",31],
+["Người Bạn Cùng Bàn","Học đường","#e7b6ba","#547e9d",35],
+["Tiên Lộ Mênh Mông","Tiên hiệp","#2d3264","#8eadd1",61],
+["Khoảng Cách Hai Ta","Đam mỹ","#233c56","#c18fba",24],
+["Nữ Chính Không Theo Kịch Bản","Xuyên không","#6f283c","#f0bc6b",42],
+["Vương Quốc Bóng Đêm","Huyền huyễn","#17172f","#6f4aa0",56],
+["Hoa Nở Cuối Mùa","Bách hợp","#db9ca8","#7b4d78",22],
+["Căn Nhà Cuối Hẻm","Kinh dị","#151515","#7b2727",19],
+["Thành Phố Không Ngủ","Đô thị","#263f4e","#d57c3e",33],
+["Lớp Học Bá Đạo","Hài hước","#ebc85b","#d95d49",30],
+["Mật Mã Cuối Cùng","Trinh thám","#1e2835","#557c9d",27],
+["Người Giữ Ký Ức","Viễn tưởng","#102f40","#39a4a0",36],
+["Gió Qua Miền Cổ Đại","Cổ đại","#7d3a2c","#d5a56c",41],
+["Gia Đình Là Nhà","Gia đình","#46705b","#d9b77b",18],
+["Bước Chân Trên Mây","Xuyên nhanh","#3b4f7c","#a7bde1",47],
+["Mùa Đông Có Nắng","Hiện đại","#6b7892","#e3b5a1",25],
+["Bí Ẩn Học Viện","Linh dị","#24213a","#b2a0c9",29],
+["Đường Đến Vinh Quang","Quân nhân","#334b3b","#b3a36c",37],
+["Bếp Nhỏ Ngày Mưa","Điền văn","#b47a53","#e7c6a0",16],
+["Ngôi Sao Mới","Giới giải trí","#5a315e","#dc9c6e",34],
+["Tổng Tài Khó Chiều","Tổng tài","#252b40","#aeb7c8",43],
+["Bước Qua Thanh Xuân","Học đường","#b8d5d7","#427b8b",21],
+["Thiên Mệnh Kỳ Thư","Huyền huyễn","#4a294a","#ba8fce",32],
+["Cuộc Đua Không Khoảng Cách","Hành động","#a53a27","#252e42",26],
+["Chuyện Nhà Bên","Trạch đấu","#593e34","#c6a078",23],
+["Lời Hứa Dưới Trăng","Ngôn tình","#34456e","#c3a6d4",40]
+].map((b,i)=>({id:i,name:b[0],genre:b[1],a:b[2],b:b[3],chapters:b[4]}));
+
+let genre="Tất cả";
+let sort="new";
+  let heroIndex=0;
+let heroBook=books[0];
+let current=null;
+let chapterNumber=1;
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=books.filter(b=>
+(genre==="Tất cả"||b.genre===genre)&&
+b.name.toLowerCase().includes(q)
+);
+if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name,"vi"));
+if(sort==="popular")list.sort((a,b)=>b.chapters-a.chapters);
+
+document.getElementById("grid").innerHTML=list.map(b=>`
+<div class="book" onclick="openBook(${b.id})">
+<div class="cover" style="--a:${b.a};--b:${b.b}">
+<strong>${b.name}</strong>
+<small>MÊ TRUYỆN</small>
+</div>
+<h3>${b.name}</h3>
+<p>${b.genre} · ${b.chapters} chương</p>
+</div>`).join("")||"<p>Không tìm thấy truyện.</p>";
+}
+
+function setGenre(g,button){
+genre=g;
+document.querySelectorAll(".genres button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+
+function setSort(s,button){
+sort=s;
+document.querySelectorAll(".sort button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+
+function changeHero(step){
+heroIndex=(heroIndex+step+books.length)%books.length;
+heroBook=books[heroIndex];
+document.getElementById("heroTitle").textContent=heroBook.name.toUpperCase();
+document.getElementById("heroDesc").textContent="Thể loại: "+heroBook.genre+". Khám phá câu chuyện và bắt đầu đọc ngay hôm nay.";
+}
+
+function openBook(id){
+current=books.find(b=>b.id===id);
+chapterNumber=1;
+document.getElementById("readerName").textContent=current.name;
+document.getElementById("chapter").innerHTML=Array.from(
+{length:current.chapters},(_,i)=
