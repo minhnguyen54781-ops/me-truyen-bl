@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -40,7 +41,7 @@ h2{font-size:23px}
 .cover:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff55}
 .cover strong{font-size:22px;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 2px 5px #000;z-index:1}
 .cover small{position:absolute;bottom:10px;font-size:9px;letter-spacing:2px}
-  .book h3{font-size:12px;margin:9px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book h3{font-size:12px;margin:9px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .book p{font-size:10px;color:#aaa;margin:0}
 footer{padding:25px;background:#111;color:#999;font-size:12px}
 .reader{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:15px}
@@ -184,7 +185,7 @@ const books=[
 
 let genre="Tất cả";
 let sort="new";
-  let heroIndex=0;
+let heroIndex=0;
 let heroBook=books[0];
 let current=null;
 let chapterNumber=1;
@@ -235,4 +236,39 @@ current=books.find(b=>b.id===id);
 chapterNumber=1;
 document.getElementById("readerName").textContent=current.name;
 document.getElementById("chapter").innerHTML=Array.from(
-{length:current.chapters},(_,i)=
+{length:current.chapters},(_,i)=>`<option value="${i+1}">Chương ${i+1}</option>`
+).join("");
+document.getElementById("reader").classList.add("show");
+showChapter();
+}
+
+function showChapter(){
+chapterNumber=Number(document.getElementById("chapter").value);
+document.getElementById("chapterText").innerHTML=
+"<h3>Chương "+chapterNumber+"</h3>"+
+"<p>"+current.name+" - Đây là nội dung minh họa. Bạn có thể thay đoạn này bằng nội dung chương truyện được phép đăng tải.</p>"+
+"<p>Hành trình của nhân vật tiếp tục mở ra với những cuộc gặp gỡ, thử thách và bí mật mới.</p>";
+}
+
+function nextChapter(){
+chapterNumber=Math.min(current.chapters,chapterNumber+1);
+document.getElementById("chapter").value=chapterNumber;
+showChapter();
+}
+
+function prevChapter(){
+chapterNumber=Math.max(1,chapterNumber-1);
+document.getElementById("chapter").value=chapterNumber;
+showChapter();
+}
+
+function closeReader(){
+document.getElementById("reader").classList.remove("show");
+}
+
+document.getElementById("search").addEventListener("input",render);
+changeHero(0);
+render();
+</script>
+</body>
+</html>
