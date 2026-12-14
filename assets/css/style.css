@@ -943,3 +943,203 @@
     transition: none !important;
   }
 }
+
+/* ===== FIX FOOTER ME TRUYEN — LAYOUT V2 ===== */
+
+.mt-footer {
+  width: 100%;
+  margin-top: 64px;
+  padding: 0 5%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0% 0%, #68223a30, transparent 45%),
+    radial-gradient(ellipse at 100% 100%, #4b18301c, transparent 40%),
+    #0b0b0e;
+  color: #f5f0f6;
+}
+
+.mt-footer-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 42px 0;
+  display: grid;
+  grid-template-columns:
+    minmax(200px, 1.15fr)
+    minmax(180px, 1fr)
+    minmax(140px, 0.7fr)
+    minmax(300px, 1.65fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.mt-footer-brand,
+.mt-footer-about,
+.mt-footer-links,
+.mt-footer-copyright {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.mt-footer-brand {
+  padding-right: 12px;
+}
+
+.mt-footer-logo {
+  white-space: nowrap;
+}
+
+.mt-footer-tagline,
+.mt-footer-about p,
+.mt-footer-copyright p {
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
+}
+
+.mt-footer-tagline {
+  max-width: 260px;
+  line-height: 1.8;
+}
+
+.mt-footer-about p {
+  max-width: 330px;
+  margin-top: 12px;
+  line-height: 1.9;
+}
+
+.mt-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+.mt-footer-links a {
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.mt-footer-copyright {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.65fr) minmax(0, 2fr);
+  column-gap: 20px;
+  align-items: start;
+  padding: 24px;
+  border: 1px solid #ffffff18;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff08, #f56b9410);
+  box-shadow: 0 10px 40px #00000012;
+  transition: border-color 0.25s ease,
+              background 0.25s ease;
+}
+
+.mt-footer-copyright:hover {
+  border-color: #ff789d65;
+  background: linear-gradient(135deg, #ffffff0b, #f56b9418);
+}
+
+.mt-copyright-title {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.6;
+}
+
+.mt-footer-copyright > p {
+  grid-column: 2;
+  margin: 0;
+  line-height: 1.9;
+}
+
+.mt-footer-copyright .mt-copyright-note {
+  grid-column: 1 / -1;
+  margin-top: 18px;
+  padding-top: 14px;
+  line-height: 1.8;
+}
+
+.mt-footer-bottom {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 0 24px;
+  border-top: 1px solid #ffffff15;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.mt-footer-bottom p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* Laptop và tablet ngang */
+@media (max-width: 1100px) {
+  .mt-footer {
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+
+  .mt-footer-inner {
+    grid-template-columns: minmax(180px, 1fr) minmax(170px, 1fr);
+    gap: 36px 30px;
+  }
+
+  .mt-footer-copyright {
+    grid-template-columns: minmax(120px, 0.7fr) minmax(0, 2fr);
+  }
+}
+
+/* Điện thoại và màn hình nhỏ */
+@media (max-width: 600px) {
+  .mt-footer {
+    margin-top: 40px;
+    padding: 0 20px;
+  }
+
+  .mt-footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding: 32px 0;
+  }
+
+  .mt-footer-brand,
+  .mt-footer-about,
+  .mt-footer-links,
+  .mt-footer-copyright {
+    width: 100%;
+  }
+
+  .mt-footer-copyright {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .mt-copyright-title,
+  .mt-footer-copyright > p,
+  .mt-footer-copyright .mt-copyright-note {
+    grid-column: 1;
+  }
+
+  .mt-footer-copyright .mt-copyright-note {
+    margin-top: 0;
+  }
+
+  .mt-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .mt-footer-made {
+    white-space: normal;
+  }
+}
