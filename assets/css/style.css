@@ -1229,3 +1229,72 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== MÊ TRUYỆN: DANH MỤC THỂ LOẠI ===== */
+.genre-section {
+  width: 100%;
+  margin: 22px 0 30px;
+}
+
+.genre-card-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.genre-card-grid .genre-card {
+  display: flex;
+  min-width: 0;
+  min-height: 82px;
+  padding: 12px 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #302630;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #19151b, #111014);
+  color: #f7f1f5;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+
+.genre-card-grid .genre-card:hover,
+.genre-card-grid .genre-card.active {
+  border-color: #ed5485;
+  background: linear-gradient(145deg, #39202e, #21151e);
+  transform: translateY(-2px);
+}
+
+.genre-card-grid .genre-icon {
+  color: #ff70a2;
+  font-size: 23px;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .genre-card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .genre-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .genre-card-grid .genre-card {
+    min-height: 72px;
+    font-size: 12px;
+  }
+
+  .genre-card-grid .genre-icon {
+    font-size: 20px;
+  }
+}
