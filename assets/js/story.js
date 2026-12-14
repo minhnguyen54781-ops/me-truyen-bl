@@ -13,9 +13,16 @@ const id = new URLSearchParams(location.search).get('id');
 const root = document.getElementById('storyDetail');
 
 async function loadStoryDetail() {
+  if (!root) {
+    console.error('Không tìm thấy phần tử #storyDetail trong story.html.');
+    return;
+  }
+
   try {
-    if (!window.mtLoadStories) {
-      throw new Error('Chưa tải được db.js. Hãy kiểm tra thứ tự các thẻ script.');
+    if (typeof window.mtLoadStories !== 'function') {
+      throw new Error(
+        'Chưa tải được db.js. Hãy kiểm tra thứ tự các thẻ script.'
+      );
     }
 
     const stories = await window.mtLoadStories();
@@ -32,60 +39,102 @@ async function loadStoryDetail() {
     }
 
     const chapters = Array.isArray(s.chapters) ? s.chapters : [];
+    const genres = Array.isArray(s.genres) ? s.genres : [];
+    const hasCover = typeof s.coverImage === 'string'
+      && s.coverImage.trim() !== '';
 
-    const cover = s.coverImage
-      ? `background-image:linear-gradient(180deg,#0000,#0009),url('${esc(s.coverImage)}')`
-      : `background-image:linear-gradient(145deg,${esc(s.color1 || '#8d2541')},${esc(s.color2 || '#202943')})`;
+    const cover = hasCover
+      ? `
+        <img
+          class="detail-cover-image"
+          src="${esc(s.coverImage)}"
+          alt="Ảnh bìa ${esc(s.title || 'truyện')}"
+          fetchpriority="high"
+          decoding="async"
+        >
+      `
+      : `
+        <div class="detail-cover-placeholder"
+             style="--cover-c1:${esc(s.color1 || '#8d2541')};
+                    --cover-c2:${esc(s.color2 || '#202943')}">
+          <span class="detail-cover-brand">MÊ TRUYỆN</span>
+          <h2>${esc(s.title || 'Chưa có tên truyện')}</h2>
+        </div>
+      `;
 
     root.innerHTML = `
       <section class="detail">
-        <div class="detail-cover" style="${cover}">
-          ${esc(s.title)}
+
+        <div class="detail-cover ${hasCover ? 'has-cover' : 'no-cover'}">
+          ${cover}
         </div>
 
-        <div>
-          <span class="eyebrow">HỒ SƠ TRUYỆN</span>
-          <h1>${esc(s.title)}</h1>
-          <p>Tác giả: ${esc(s.author || 'Đang cập nhật')}</p>
+        <div class="detail-info">
 
-          <p>
-            ${(s.genres || []).map(g =>
-              `<span class="tag">${esc(g)}</span>`
-            ).join(' ')}
+          <span class="eyebrow">HỒ SƠ TRUYỆN</span>
+
+          <h1>${esc(s.title || 'Chưa có tên truyện')}</h1>
+
+          <p class="detail-author">
+            Tác giả: ${esc(s.author || 'Đang cập nhật')}
           </p>
 
-          <p>
+          <div class="detail-genres">
+            ${
+              genres.map(g =>
+                `<span class="tag">${esc(g)}</span>`
+              ).join('')
+            }
+          </div>
+
+          <p class="detail-status">
             Trạng thái: ${esc(s.status || 'Đang cập nhật')}
             · ${chapters.length} chương
           </p>
 
-          <p>${esc(s.description || 'Chưa có phần giới thiệu cho truyện này.')}</p>
+          <div class="detail-description">
+            ${esc(s.description || 'Chưa có phần giới thiệu cho truyện này.')}
+          </div>
 
           ${
             chapters.length
-              ? `<a class="btn primary" href="reader.html?id=${encodeURIComponent(s.id)}&chapter=0">Đọc từ đầu ↗</a>`
+              ? `
+                <a class="btn primary detail-read-button"
+                   href="reader.html?id=${encodeURIComponent(s.id)}&chapter=0">
+                  Đọc từ đầu ↗
+                </a>
+              `
               : ''
           }
 
           <div class="chapter-list">
+
             <h2>Danh sách chương</h2>
 
             ${
               chapters.length
                 ? chapters.map((c, i) => `
-                  <a class="chapter-row"
-                     href="reader.html?id=${encodeURIComponent(s.id)}&chapter=${i}">
-                    <span>${esc(c.title || `Chương ${i + 1}`)}</span>
-                    <span>Đọc →</span>
-                  </a>
-                `).join('')
-                : '<p class="muted">Chưa có chương nào. Hãy thêm chương trong trang quản trị.</p>'
+                    <a class="chapter-row"
+                       href="reader.html?id=${encodeURIComponent(s.id)}&chapter=${i}">
+                      <span>${esc(c.title || `Chương ${i + 1}`)}</span>
+                      <span>Đọc →</span>
+                    </a>
+                  `).join('')
+                : `
+                  <p class="muted">
+                    Chưa có chương nào. Hãy thêm chương trong trang quản trị.
+                  </p>
+                `
             }
+
           </div>
+
         </div>
-      </section>`;
+      </section>
+    `;
   } catch (error) {
     console.error('Lỗi tải chi tiết truyện:', error);
+
     root.innerHTML = `
       <div class="empty-library">
         <h2>Không tải được truyện</h2>
