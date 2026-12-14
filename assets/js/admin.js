@@ -1,31 +1,64 @@
 
 'use strict';
 
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-}[c]));
+// ==========================================
+// MÊ TRUYỆN - QUẢN TRỊ SUPABASE
+// Hỗ trợ tải ảnh bìa trực tiếp từ máy tính.
+// ==========================================
 
+const $ = id => document.getElementById(id);
+
+const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[char]));
+
+// Dùng bucket Storage hiện có của website.
 const BUCKET = 'comics';
+
+const MAX_COVER_SIZE = 15 * 1024 * 1024;
+
+const COVER_TYPES = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp'
+};
 
 let books = [];
 let currentUser = null;
-let editingChapterIndex = null;
+let coverPreviewObjectUrl = null;
 
-function msg(id, text, error = false) {
-  const el = $(id);
-  if (el) {
-    el.textContent = text;
-    el.style.color = error ? '#ff8196' : '';
-  }
+// ==========================================
+// THÔNG BÁO
+// ==========================================
+
+function msg(id, message, isError = false) {
+  const element = $(id);
+
+  if (!element) return;
+
+  element.textContent = message;
+  element.style.color = isError ? '#ff8196' : '';
 }
 
+// ==========================================
+// HÀM HỖ TRỢ
+// ==========================================
+
 function lines(value) {
-  return value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  return String(value || '')
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(Boolean);
 }
 
 function makeId(title) {
-  return title.toLowerCase().normalize('NFD')
+  return String(title || '')
+    .toLowerCase()
+    .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd')
     .replace(/[^a-z0-9]+/g, '-')
@@ -34,71 +67,245 @@ function makeId(title) {
 
 function normalizeChapters(chapters) {
   return Array.isArray(chapters)
-    ? chapters.map(ch => ({
-        ...ch,
-        title: ch.title || 'Chương chưa đặt tên',
-        images: Array.isArray(ch.images) ? ch.images : [],
-        text: ch.text || ''
+    ? chapters.map(chapter => ({
+        ...chapter,
+        title: chapter.title || 'Chương chưa đặt tên',
+        images: Array.isArray(chapter.images)
+          ? chapter.images
+          : [],
+        text: chapter.text || ''
       }))
     : [];
 }
 
+function makeUniqueName() {
+  if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+    return window.crypto.randomUUID();
+  }
 
-function setPanelVisible(id, visible) {
-  const el = $(id);
-  if (!el) return;
-
-  el.hidden = !visible;
-  el.classList.toggle('hidden', !visible);
-  el.style.display = visible ? '' : 'none';
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-// Mặc định: chưa xác thực thì tuyệt đối không hiện khu vực quản trị.
-setPanelVisible('adminPanel', false);
-setPanelVisible('loginPanel', true);
+// ==========================================
+// XEM TRƯỚC ẢNH BÌA
+// ==========================================
 
-function showAdmin(user) {
-  if (!user || !user.id) {
-    hideAdmin();
+function clearCoverPreviewObjectUrl() {
+  if (coverPreviewObjectUrl) {
+    URL.revokeObjectURL(coverPreviewObjectUrl);
+    coverPreviewObjectUrl = null;
+  }
+}
+
+function showCoverPreview(source, name = '') {
+  const wrap = $('coverPreviewWrap');
+  const image = $('coverPreview');
+  const nameLabel = $('coverPreviewName');
+
+  if (!wrap || !image) return;
+
+  if (!source) {
+    image.removeAttribute('src');
+    wrap.hidden = true;
+
+    if (nameLabel) {
+      nameLabel.textContent = '';
+    }
+
     return;
   }
 
+  image.src = source;
+  wrap.hidden = false;
+
+  if (nameLabel) {
+    nameLabel.textContent = name || 'Ảnh bìa hiện tại';
+  }
+}
+
+function showExistingCover() {
+  const file = $('coverFile')?.files?.[0];
+
+  if (file) return;
+
+  clearCoverPreviewObjectUrl();
+
+  const url = $('coverImage')?.value.trim() || '';
+
+  showCoverPreview(url, url ? 'Ảnh bìa hiện tại' : '');
+}
+
+$('coverFile').addEventListener('change', event => {
+  const file = event.target.files?.[0];
+
+  msg('coverUploadMessage', '');
+
+  if (!file) {
+    showExistingCover();
+    return;
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(COVER_TYPES, file.type)) {
+    event.target.value = '';
+
+    showExistingCover();
+
+    msg(
+      'coverUploadMessage',
+      'Ảnh phải có định dạng JPG, PNG hoặc WebP.',
+      true
+    );
+
+    return;
+  }
+
+  if (file.size > MAX_COVER_SIZE) {
+    event.target.value = '';
+
+    showExistingCover();
+
+    msg(
+      'coverUploadMessage',
+      'Ảnh vượt quá 15 MB. Hãy chọn ảnh có dung lượng nhỏ hơn.',
+      true
+    );
+
+    return;
+  }
+
+  clearCoverPreviewObjectUrl();
+
+  coverPreviewObjectUrl = URL.createObjectURL(file);
+
+  showCoverPreview(
+    coverPreviewObjectUrl,
+    `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`
+  );
+
+  msg(
+    'coverUploadMessage',
+    'Đã chọn ảnh. Nhấn Lưu lên Supabase để tải ảnh lên.'
+  );
+});
+
+// Khi sửa URL thủ công, cập nhật ảnh xem trước nếu không chọn file mới.
+$('coverImage').addEventListener('change', showExistingCover);
+
+$('coverImage').addEventListener('input', () => {
+  if (!$('coverFile').files?.length) {
+    showExistingCover();
+  }
+});
+
+// Bỏ ảnh mới đã chọn hoặc xóa URL ảnh hiện tại khỏi biểu mẫu.
+$('removeCover').addEventListener('click', () => {
+  clearCoverPreviewObjectUrl();
+
+  $('coverFile').value = '';
+  $('coverImage').value = '';
+
+  showCoverPreview('');
+
+  msg(
+    'coverUploadMessage',
+    'Đã bỏ ảnh bìa khỏi biểu mẫu. Lưu truyện để cập nhật URL.'
+  );
+});
+
+// ==========================================
+// TẢI ẢNH BÌA LÊN SUPABASE STORAGE
+// ==========================================
+
+async function uploadCoverImage(storyId) {
+  const file = $('coverFile').files?.[0];
+
+  // Không chọn ảnh mới: giữ nguyên URL đã nhập.
+  if (!file) {
+    return $('coverImage').value.trim();
+  }
+
+  if (!currentUser) {
+    throw new Error('Bạn cần đăng nhập quản trị trước khi tải ảnh.');
+  }
+
+  if (!window.mtSupabase) {
+    throw new Error('Không kết nối được Supabase.');
+  }
+
+  const extension = COVER_TYPES[file.type];
+
+  if (!extension) {
+    throw new Error('Định dạng ảnh không được hỗ trợ.');
+  }
+
+  if (file.size > MAX_COVER_SIZE) {
+    throw new Error('Ảnh bìa không được vượt quá 15 MB.');
+  }
+
+  // Mỗi ảnh có đường dẫn riêng, tránh ghi đè ảnh cũ.
+  const path =
+    `${storyId}/covers/${makeUniqueName()}.${extension}`;
+
+  msg(
+    'coverUploadMessage',
+    'Đang tải ảnh bìa lên Supabase Storage...'
+  );
+
+  const { data: uploaded, error } = await window.mtSupabase
+    .storage
+    .from(BUCKET)
+    .upload(path, file, {
+      contentType: file.type,
+      cacheControl: '3600',
+      upsert: false
+    });
+
+  if (error) {
+    throw new Error(
+      `Không tải được ảnh bìa: ${error.message}. ` +
+      'Hãy kiểm tra bucket comics và quyền upload.'
+    );
+  }
+
+  const { data: publicData } = window.mtSupabase
+    .storage
+    .from(BUCKET)
+    .getPublicUrl(uploaded.path || path);
+
+  const publicUrl = publicData?.publicUrl;
+
+  if (!publicUrl) {
+    throw new Error(
+      'Ảnh đã tải lên nhưng không lấy được URL công khai.'
+    );
+  }
+
+  // Đưa URL ảnh vừa tải lên vào trường ảnh bìa.
+  $('coverImage').value = publicUrl;
+
+  msg(
+    'coverUploadMessage',
+    'Đã tải ảnh bìa thành công. Đang lưu thông tin truyện...'
+  );
+
+  return publicUrl;
+}
+
+// ==========================================
+// ĐĂNG NHẬP VÀ PHÂN QUYỀN QUẢN TRỊ
+// ==========================================
+
+function showAdmin(user) {
   currentUser = user;
 
-  setPanelVisible('loginPanel', false);
-  setPanelVisible('adminPanel', true);
+  $('loginPanel').classList.add('hidden');
+  $('adminPanel').classList.remove('hidden');
 
   $('signedInAs').textContent =
     `Đã đăng nhập: ${user.email || user.id}`;
 
   loadBooks();
 }
-
-function hideAdmin(message = '') {
-  currentUser = null;
-  books = [];
-  editingChapterIndex = null;
-
-  setPanelVisible('adminPanel', false);
-  setPanelVisible('loginPanel', true);
-
-  if ($('signedInAs')) {
-    $('signedInAs').textContent = '';
-  }
-
-  if ($('adminList')) {
-    $('adminList').innerHTML = '';
-  }
-
-  if ($('chapterManager')) {
-    $('chapterManager').innerHTML = '';
-  }
-
-  if (message) {
-    msg('loginMessage', message);
-  }
-}
-
 
 async function checkAdmin(user) {
   const { data, error } = await window.mtSupabase
@@ -108,14 +315,75 @@ async function checkAdmin(user) {
     .maybeSingle();
 
   if (error) throw error;
+
   if (!data) {
     throw new Error(
-      'Tài khoản chưa được cấp quyền trong bảng admin_users.'
+      'Tài khoản chưa được cấp quyền quản trị trong bảng admin_users.'
     );
   }
 }
 
+$('loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!window.mtSupabase) {
+    msg(
+      'loginMessage',
+      'Không khởi tạo được Supabase. Kiểm tra assets/js/db.js.',
+      true
+    );
+
+    return;
+  }
+
+  const button = $('loginForm').querySelector('[type="submit"]');
+
+  button.disabled = true;
+
+  msg('loginMessage', 'Đang đăng nhập...');
+
+  try {
+    const { data, error } = await window.mtSupabase.auth
+      .signInWithPassword({
+        email: $('email').value.trim(),
+        password: $('password').value
+      });
+
+    if (error) throw error;
+
+    await checkAdmin(data.user);
+
+    msg('loginMessage', '');
+
+    showAdmin(data.user);
+  } catch (error) {
+    await window.mtSupabase.auth.signOut();
+
+    msg(
+      'loginMessage',
+      error.message || 'Đăng nhập thất bại.',
+      true
+    );
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// ==========================================
+// TẢI DANH SÁCH TRUYỆN
+// ==========================================
+
 async function loadBooks() {
+  if (!window.mtSupabase) {
+    msg(
+      'statusMessage',
+      'Không kết nối được Supabase. Kiểm tra assets/js/db.js.',
+      true
+    );
+
+    return;
+  }
+
   $('adminList').innerHTML =
     '<p class="muted">Đang tải thư viện...</p>';
 
@@ -127,6 +395,7 @@ async function loadBooks() {
   if (error) {
     $('adminList').innerHTML =
       `<p class="empty">Không tải được: ${esc(error.message)}</p>`;
+
     return;
   }
 
@@ -137,207 +406,78 @@ async function loadBooks() {
   }));
 
   renderList();
-
-  if ($('editId').value) {
-    const story = books.find(
-      s => String(s.id) === String($('editId').value)
-    );
-    if (story) renderChapterManager(story);
-  }
 }
+
+// ==========================================
+// HIỂN THỊ DANH SÁCH TRUYỆN
+// ==========================================
 
 function renderList() {
   $('adminList').innerHTML = books.length
-    ? books.map(s => `
-      <div class="admin-item">
-        <div>
-          <strong>${esc(s.title)}</strong>
-          <small>${s.chapters.length} chương · ${esc(s.status)}</small>
+    ? books.map(story => `
+        <div class="admin-item">
+
+          <div>
+            <strong>${esc(story.title)}</strong>
+
+            <small>
+              ${(story.chapters || []).length} chương
+              · ${esc(story.status || 'Đang cập nhật')}
+            </small>
+          </div>
+
+          <div class="admin-actions">
+
+            <button
+              class="btn secondary"
+              type="button"
+              data-edit="${esc(story.id)}"
+            >
+              Sửa
+            </button>
+
+            <button
+              class="btn danger"
+              type="button"
+              data-delete="${esc(story.id)}"
+            >
+              Xóa
+            </button>
+
+          </div>
         </div>
-        <div class="admin-actions">
-          <button class="btn secondary" type="button"
-            data-edit="${esc(s.id)}">Sửa</button>
-          <button class="btn danger" type="button"
-            data-delete="${esc(s.id)}">Xóa</button>
-        </div>
-      </div>
-    `).join('')
-    : '<p class="muted">Chưa có truyện nào.</p>';
+      `).join('')
+    : '<p class="muted">Chưa có truyện nào. Hãy thêm truyện ở biểu mẫu bên trái.</p>';
 }
 
-function ensureChapterTools() {
-  if ($('chapterTools')) return;
-
-  const anchor = $('chapterText');
-  const box = document.createElement('div');
-  box.id = 'chapterTools';
-  box.innerHTML = `
-    <hr>
-    <h3>Ảnh chương</h3>
-    <p class="admin-note">
-      Chọn nhiều ảnh từ máy tính. Ảnh sẽ được tải lên Supabase Storage.
-      Bạn vẫn có thể dán URL ảnh vào ô phía trên.
-    </p>
-    <label for="chapterFiles">Chọn ảnh từ máy tính</label>
-    <input id="chapterFiles" type="file"
-      accept="image/jpeg,image/png,image/webp,image/gif"
-      multiple>
-    <div class="btn-row">
-      <button class="btn secondary" type="button" id="uploadChapterImages">
-        Tải ảnh lên
-      </button>
-    </div>
-    <p id="uploadMessage" class="status-message" role="status"></p>
-    <hr>
-    <h3>Danh sách chương hiện có</h3>
-    <p class="admin-note">
-      Chọn Sửa để tải chương vào biểu mẫu. Lưu biểu mẫu để cập nhật chương đó.
-    </p>
-    <div id="chapterManager"></div>
-  `;
-
-  anchor.insertAdjacentElement('afterend', box);
-
-  $('uploadChapterImages').addEventListener('click', uploadChapterImages);
-}
-
-async function uploadChapterImages() {
-  if (!currentUser) {
-    msg('uploadMessage', 'Bạn cần đăng nhập quản trị.', true);
-    return;
-  }
-
-  const files = Array.from($('chapterFiles').files || []);
-  if (!files.length) {
-    msg('uploadMessage', 'Bạn hãy chọn ít nhất một ảnh.', true);
-    return;
-  }
-
-  const title = $('title').value.trim();
-  const storyId = $('editId').value || makeId(title);
-
-  if (!title) {
-    msg('uploadMessage', 'Hãy nhập tên truyện trước khi tải ảnh.', true);
-    return;
-  }
-
-  const chapterTitle =
-    $('chapterTitle').value.trim() || 'Chương mới';
-
-  const safeName = chapterTitle.toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '') || 'chapter';
-
-  const maxBytes = 15 * 1024 * 1024;
-  const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-
-  for (const file of files) {
-    if (!allowed.includes(file.type)) {
-      msg('uploadMessage',
-        `Định dạng không hỗ trợ: ${file.name}`, true);
-      return;
-    }
-    if (file.size > maxBytes) {
-      msg('uploadMessage',
-        `${file.name} vượt quá 15 MB. Hãy giảm dung lượng ảnh.`, true);
-      return;
-    }
-  }
-
-  const button = $('uploadChapterImages');
-  button.disabled = true;
-  msg('uploadMessage', 'Đang tải ảnh lên...');
-
-  try {
-    const urls = [];
-
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      const ext = ({
-        'image/jpeg': 'jpg',
-        'image/png': 'png',
-        'image/webp': 'webp',
-        'image/gif': 'gif'
-      })[file.type];
-
-      const path =
-        `${storyId}/${safeName}/${Date.now()}-${i + 1}.${ext}`;
-
-      const { error } = await window.mtSupabase.storage
-        .from(BUCKET)
-        .upload(path, file, {
-          contentType: file.type,
-          upsert: false
-        });
-
-      if (error) throw error;
-
-      const { data } = window.mtSupabase.storage
-        .from(BUCKET)
-        .getPublicUrl(path);
-
-      urls.push(data.publicUrl);
-    }
-
-    const existing = lines($('chapterImages').value);
-    $('chapterImages').value = [...existing, ...urls].join('\n');
-
-    msg('uploadMessage',
-      `Đã tải ${urls.length} ảnh thành công. URL đã được thêm vào biểu mẫu.`);
-    $('chapterFiles').value = '';
-  } catch (error) {
-    console.error(error);
-    msg('uploadMessage',
-      'Tải ảnh thất bại: ' + (error.message || 'Lỗi không xác định') +
-      '. Kiểm tra bucket và quyền Storage.', true);
-  } finally {
-    button.disabled = false;
-  }
-}
-
-function renderChapterManager(story) {
-  ensureChapterTools();
-
-  const chapters = normalizeChapters(story.chapters);
-
-  $('chapterManager').innerHTML = chapters.length
-    ? chapters.map((ch, i) => `
-      <div class="chapter-editor">
-        <h3>${esc(ch.title || `Chương ${i + 1}`)}</h3>
-        <p class="admin-note">
-          ${(ch.images || []).length} ảnh
-          ${ch.text ? ' · Có nội dung chữ' : ''}
-        </p>
-        <div class="admin-actions">
-          <button class="btn secondary" type="button"
-            data-chapter-edit="${i}">Sửa chương</button>
-          <button class="btn danger" type="button"
-            data-chapter-delete="${i}">Xóa chương</button>
-        </div>
-      </div>
-    `).join('')
-    : '<p class="muted">Truyện chưa có chương nào.</p>';
-}
+// ==========================================
+// LÀM MỚI BIỂU MẪU
+// ==========================================
 
 function resetForm() {
+  clearCoverPreviewObjectUrl();
+
   $('storyForm').reset();
+
   $('editId').value = '';
+
   $('genres').value = 'BL, Manhwa Hàn Quốc';
   $('chapterTitle').value = 'Chương 1';
+
   $('formTitle').textContent = 'Thêm truyện mới';
-  editingChapterIndex = null;
 
-  if ($('chapterManager')) {
-    $('chapterManager').innerHTML =
-      '<p class="muted">Hãy chọn một truyện để quản lý chương.</p>';
-  }
+  $('coverFile').value = '';
+  $('coverImage').value = '';
 
+  showCoverPreview('');
+
+  msg('coverUploadMessage', '');
   msg('statusMessage', '');
-  msg('uploadMessage', '');
 }
+
+// ==========================================
+// LƯU TRUYỆN LÊN SUPABASE
+// ==========================================
 
 async function saveStoryRow(row) {
   const { error } = await window.mtSupabase
@@ -347,260 +487,270 @@ async function saveStoryRow(row) {
   if (error) throw error;
 }
 
-function getFormRow(chapters, id) {
+function getFormRow(chapters, id, coverUrl) {
   return {
     id,
     title: $('title').value.trim(),
     author: $('author').value.trim(),
-    genres: $('genres').value.split(',')
-      .map(x => x.trim()).filter(Boolean),
+
+    genres: $('genres').value
+      .split(',')
+      .map(value => value.trim())
+      .filter(Boolean),
+
     status: $('status').value,
-    cover_image: $('coverImage').value.trim(),
+
+    // Cột ảnh bìa trong bảng stories.
+    cover_image: coverUrl,
+
     description: $('description').value.trim(),
+
     chapters,
+
     updated_at: new Date().toISOString()
   };
 }
 
-$('loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
+// ==========================================
+// SỰ KIỆN LƯU TRUYỆN / THÊM CHƯƠNG
+// ==========================================
 
-  if (!window.mtSupabase) {
-    msg('loginMessage',
-      'Không khởi tạo được Supabase. Kiểm tra assets/js/db.js.', true);
+$('storyForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!currentUser) {
+    msg('statusMessage', 'Bạn cần đăng nhập quản trị.', true);
     return;
   }
-
-  msg('loginMessage', 'Đang đăng nhập...');
-
-  const { data, error } = await window.mtSupabase.auth
-    .signInWithPassword({
-      email: $('email').value.trim(),
-      password: $('password').value
-    });
-
-  if (error) {
-    msg('loginMessage', error.message, true);
-    return;
-  }
-
-  try {
-    await checkAdmin(data.user);
-    msg('loginMessage', '');
-    showAdmin(data.user);
-  } catch (err) {
-    await window.mtSupabase.auth.signOut();
-    msg('loginMessage', err.message, true);
-  }
-});
-
-$('storyForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!currentUser) return;
 
   const title = $('title').value.trim();
+
   if (!title) {
     msg('statusMessage', 'Vui lòng nhập tên truyện.', true);
     return;
   }
 
   const oldId = $('editId').value;
+
   const id = oldId || makeId(title);
-  const existing = books.find(s => String(s.id) === String(id));
+
+  const existing = books.find(
+    story => String(story.id) === String(id)
+  );
+
+  // Giữ nguyên chương cũ.
   const chapters = normalizeChapters(existing?.chapters || []);
-  const imageList = lines($('chapterImages').value);
+
+  const imageLines = lines($('chapterImages').value);
   const chapterText = $('chapterText').value.trim();
   const chapterTitle = $('chapterTitle').value.trim();
 
-  if (imageList.some(url => !/^https:\/\//i.test(url))) {
-    msg('statusMessage',
-      'URL ảnh phải bắt đầu bằng https://.', true);
+  if (imageLines.some(url => !/^https:\/\//i.test(url))) {
+    msg(
+      'statusMessage',
+      'Mỗi URL ảnh chương phải bắt đầu bằng https://.',
+      true
+    );
+
     return;
   }
 
-  // Chỉ cập nhật chương đang chọn, không thêm trùng chương.
-  if (editingChapterIndex !== null) {
-    if (!chapters[editingChapterIndex]) {
-      msg('statusMessage',
-        'Không tìm thấy chương cần sửa. Hãy tải lại thư viện.', true);
-      return;
-    }
-
-    chapters[editingChapterIndex] = {
-      ...chapters[editingChapterIndex],
-      title: chapterTitle ||
-        chapters[editingChapterIndex].title ||
-        `Chương ${editingChapterIndex + 1}`,
-      images: imageList,
-      text: chapterText
-    };
-  } else if (imageList.length || chapterText) {
+  // Nếu có nhập chương mới, thêm chương vào cuối.
+  if (imageLines.length || chapterText) {
     chapters.push({
       title: chapterTitle || `Chương ${chapters.length + 1}`,
-      images: imageList,
+      images: imageLines,
       text: chapterText
     });
   }
 
-  msg('statusMessage', 'Đang lưu...');
-  try {
-    await saveStoryRow(getFormRow(chapters, id));
-    msg('statusMessage',
-      editingChapterIndex !== null
-        ? 'Đã cập nhật chương thành công.'
-        : 'Đã lưu truyện thành công.');
+  const saveButton = $('saveStoryBtn');
 
-    editingChapterIndex = null;
-    resetForm();
-    await loadBooks();
-  } catch (error) {
-    msg('statusMessage', 'Lỗi lưu: ' + error.message, true);
-  }
-});
+  saveButton.disabled = true;
 
-$('adminList').addEventListener('click', async e => {
-  const edit = e.target.closest('[data-edit]')?.dataset.edit;
-  const del = e.target.closest('[data-delete]')?.dataset.delete;
-
-  if (edit) {
-    const story = books.find(s => String(s.id) === String(edit));
-    if (!story) return;
-
-    editingChapterIndex = null;
-    $('editId').value = story.id;
-    $('title').value = story.title;
-    $('author').value = story.author || '';
-    $('genres').value = (story.genres || []).join(', ');
-    $('status').value = story.status || 'Đang cập nhật';
-    $('coverImage').value = story.coverImage || '';
-    $('description').value = story.description || '';
-    $('chapterImages').value = '';
-    $('chapterText').value = '';
-    $('chapterTitle').value = `Chương ${story.chapters.length + 1}`;
-    $('formTitle').textContent = 'Sửa truyện / quản lý chương';
-
-    ensureChapterTools();
-    renderChapterManager(story);
-    msg('statusMessage',
-      'Chọn Sửa chương bên dưới để chỉnh sửa một chương cụ thể.');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
-  }
-
-  if (del && confirm(
-    'Xóa truyện này cùng toàn bộ chương? Không thể hoàn tác.'
-  )) {
-    const { error } = await window.mtSupabase
-      .from('stories').delete().eq('id', del);
-
-    if (error) {
-      alert('Không xóa được: ' + error.message);
-      return;
-    }
-
-    if (String($('editId').value) === String(del)) resetForm();
-    await loadBooks();
-  }
-});
-
-document.addEventListener('click', async e => {
-  const editButton = e.target.closest('[data-chapter-edit]');
-  const deleteButton = e.target.closest('[data-chapter-delete]');
-
-  if (!editButton && !deleteButton) return;
-
-  const storyId = $('editId').value;
-  const story = books.find(s => String(s.id) === String(storyId));
-  if (!story) return;
-
-  const index = Number(
-    (editButton || deleteButton).dataset[
-      editButton ? 'chapterEdit' : 'chapterDelete'
-    ]
-  );
-
-  const chapters = normalizeChapters(story.chapters);
-  const chapter = chapters[index];
-  if (!chapter) return;
-
-  if (editButton) {
-    editingChapterIndex = index;
-    $('chapterTitle').value = chapter.title || `Chương ${index + 1}`;
-    $('chapterImages').value = (chapter.images || []).join('\n');
-    $('chapterText').value = chapter.text || '';
-    msg('statusMessage',
-      `Đang sửa ${chapter.title}. Lưu biểu mẫu để cập nhật chương này.`);
-    $('chapterTitle').scrollIntoView({
-      behavior: 'smooth', block: 'center'
-    });
-    return;
-  }
-
-  if (!confirm(
-    `Bạn chắc chắn muốn xóa "${chapter.title}"? Các chương khác sẽ được giữ nguyên.`
-  )) return;
-
-  chapters.splice(index, 1);
+  msg('statusMessage', 'Đang lưu truyện...');
 
   try {
-    await saveStoryRow(getFormRow(chapters, story.id));
-    editingChapterIndex = null;
-    msg('statusMessage', 'Đã xóa chương.');
-    await loadBooks();
-  } catch (error) {
-    alert('Không xóa được chương: ' + error.message);
-  }
-});
+    // Bước 1: Tải ảnh bìa nếu người dùng đã chọn file.
+    const coverUrl = await uploadCoverImage(id);
 
-$('resetForm').addEventListener('click', resetForm);
-$('refreshBtn').addEventListener('click', loadBooks);
+    // Bước 2: Lưu truyện cùng URL ảnh bìa.
+    const row = getFormRow(chapters, id, coverUrl);
 
+    await saveStoryRow(row);
 
-$('logoutBtn').addEventListener('click', async () => {
-  const button = $('logoutBtn');
-  button.disabled = true;
-
-  try {
-    const { error } = await window.mtSupabase.auth.signOut();
-
-    if (error) throw error;
-
-    hideAdmin('Bạn đã đăng xuất.');
-  } catch (error) {
     msg(
-      'loginMessage',
-      'Đăng xuất thất bại: ' + error.message,
+      'statusMessage',
+      `Đã lưu truyện "${title}" lên Supabase thành công.`
+    );
+
+    // Xóa ảnh chọn và làm mới biểu mẫu sau khi lưu thành công.
+    resetForm();
+
+    await loadBooks();
+  } catch (error) {
+    console.error('Lỗi lưu truyện:', error);
+
+    msg(
+      'statusMessage',
+      'Không lưu được truyện: ' +
+        (error.message || 'Lỗi không xác định'),
       true
     );
   } finally {
-    button.disabled = false;
+    saveButton.disabled = false;
   }
 });
 
+// ==========================================
+// SỬA HOẶC XÓA TRUYỆN
+// ==========================================
 
-ensureChapterTools();
+$('adminList').addEventListener('click', async event => {
+  const editId = event.target.closest('[data-edit]')?.dataset.edit;
+  const deleteId = event.target.closest('[data-delete]')?.dataset.delete;
 
-(async () => {
-  if (!window.mtSupabase) {
-    msg('loginMessage',
-      'Không tải được Supabase. Kiểm tra kết nối và assets/js/db.js.',
-      true);
+  // SỬA TRUYỆN
+  if (editId) {
+    const story = books.find(
+      item => String(item.id) === String(editId)
+    );
+
+    if (!story) return;
+
+    clearCoverPreviewObjectUrl();
+
+    $('editId').value = story.id;
+
+    $('title').value = story.title || '';
+    $('author').value = story.author || '';
+
+    $('genres').value = (story.genres || []).join(', ');
+
+    $('status').value = story.status || 'Đang cập nhật';
+
+    $('coverImage').value = story.coverImage || '';
+
+    $('description').value = story.description || '';
+
+    $('chapterImages').value = '';
+    $('chapterText').value = '';
+
+    $('chapterTitle').value =
+      `Chương ${(story.chapters || []).length + 1}`;
+
+    $('coverFile').value = '';
+
+    $('formTitle').textContent = 'Sửa truyện / thêm chương';
+
+    showCoverPreview(
+      story.coverImage || '',
+      story.coverImage ? 'Ảnh bìa hiện tại' : ''
+    );
+
+    msg(
+      'coverUploadMessage',
+      story.coverImage
+        ? 'Ảnh bìa hiện tại đã được tải. Chọn ảnh mới nếu muốn thay đổi.'
+        : 'Truyện chưa có ảnh bìa.'
+    );
+
+    msg(
+      'statusMessage',
+      'Các chương cũ sẽ được giữ nguyên. Nhập nội dung chương nếu muốn thêm chương mới.'
+    );
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+
     return;
   }
 
-  const { data, error } = await window.mtSupabase.auth.getSession();
-  if (error) {
-    msg('loginMessage', error.message, true);
-    return;
-  }
-
-  if (data.session) {
+  // XÓA TRUYỆN
+  if (deleteId && confirm(
+    'Xóa truyện này cùng toàn bộ chương? Không thể hoàn tác.'
+  )) {
     try {
-      await checkAdmin(data.session.user);
-      showAdmin(data.session.user);
-    } catch (err) {
-      await window.mtSupabase.auth.signOut();
-      msg('loginMessage', err.message, true);
+      const { error } = await window.mtSupabase
+        .from('stories')
+        .delete()
+        .eq('id', deleteId);
+
+      if (error) throw error;
+
+      if (String($('editId').value) === String(deleteId)) {
+        resetForm();
+      }
+
+      msg('statusMessage', 'Đã xóa truyện.');
+
+      await loadBooks();
+    } catch (error) {
+      alert('Không xóa được truyện: ' + error.message);
     }
+  }
+});
+
+// ==========================================
+// NÚT LÀM MỚI, TẢI LẠI VÀ ĐĂNG XUẤT
+// ==========================================
+
+$('resetForm').addEventListener('click', resetForm);
+
+$('refreshBtn').addEventListener('click', loadBooks);
+
+$('logoutBtn').addEventListener('click', async () => {
+  if (window.mtSupabase) {
+    await window.mtSupabase.auth.signOut();
+  }
+
+  currentUser = null;
+
+  resetForm();
+
+  $('adminPanel').classList.add('hidden');
+  $('loginPanel').classList.remove('hidden');
+
+  msg('loginMessage', 'Bạn đã đăng xuất.');
+});
+
+// ==========================================
+// KHÔI PHỤC PHIÊN ĐĂNG NHẬP
+// ==========================================
+
+(async function initializeAdmin() {
+  if (!window.mtSupabase) {
+    msg(
+      'loginMessage',
+      'Không tải được Supabase. Kiểm tra URL và publishable key trong assets/js/db.js.',
+      true
+    );
+
+    return;
+  }
+
+  try {
+    const { data, error } =
+      await window.mtSupabase.auth.getSession();
+
+    if (error) throw error;
+
+    const session = data?.session;
+
+    if (!session) return;
+
+    await checkAdmin(session.user);
+
+    showAdmin(session.user);
+  } catch (error) {
+    console.error('Lỗi khởi tạo quản trị:', error);
+
+    msg(
+      'loginMessage',
+      error.message || 'Không thể khôi phục phiên quản trị.',
+      true
+    );
   }
 })();
