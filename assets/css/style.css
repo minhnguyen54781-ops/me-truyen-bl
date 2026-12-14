@@ -1517,3 +1517,364 @@ body {
     font-size: 12px;
   }
 }
+
+/* =====================================================
+   MÊ TRUYỆN — BẢN VÁ GIAO DIỆN MÁY TÍNH
+   Sửa ảnh bìa phóng to, header và nút thể loại.
+   Không thay đổi HTML, JavaScript, dữ liệu hay Supabase.
+   Giữ nguyên bố cục điện thoại.
+===================================================== */
+
+@media (min-width: 701px) {
+
+  /* 1. CĂN CHỈNH THANH ĐẦU TRANG */
+  body > .topbar {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(92%, 1320px);
+    min-height: 74px;
+    margin: 0 auto;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    background: transparent;
+  }
+
+  body > .topbar .brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    color: #ff6195;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -.6px;
+    white-space: nowrap;
+  }
+
+  body > .topbar .search {
+    display: flex;
+    flex: 1 1 360px;
+    width: 100%;
+    max-width: 460px;
+    min-width: 150px;
+    overflow: hidden;
+    border: 1px solid #382a38;
+    border-radius: 12px;
+    background: #17131b;
+  }
+
+  body > .topbar .search input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #fff7fb;
+  }
+
+  body > .topbar .search input::placeholder {
+    color: #c4b6c3;
+  }
+
+  body > .topbar .search button {
+    flex: 0 0 44px;
+    min-height: 42px;
+    padding: 0;
+    border: 0;
+    background: #2a1724;
+    color: #ff9fc4;
+    cursor: pointer;
+  }
+
+  body > .topbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: 20px;
+    white-space: nowrap;
+  }
+
+  body > .topbar nav a {
+    color: #f4e7ef;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  body > .topbar nav a:hover {
+    color: #ff91ad;
+  }
+
+  /* 2. GIỚI HẠN KHUNG BANNER */
+  .mt-home {
+    width: min(92%, 1320px);
+    max-width: 1320px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .mt-home .hero-support {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 350px);
+    align-items: center;
+    gap: 36px;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .mt-home .hero-copy {
+    min-width: 0;
+    padding: 30px;
+  }
+
+  .mt-home .support-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mt-home .support-card {
+    width: 100%;
+    max-width: 350px;
+    min-width: 0;
+  }
+
+  /* 3. SỬA LỖI ẢNH BÌA PHÓNG TO */
+  .mt-home #grid.book-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px 18px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mt-home #grid .book-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 13px;
+    background: #17131b;
+    color: #fff7fb;
+    text-decoration: none;
+  }
+
+  .mt-home #grid .cover {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-width: 0;
+    aspect-ratio: 2 / 3;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background-color: #111015;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  .mt-home #grid .cover-photo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .mt-home #grid .cover::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent 55%,
+      rgba(0,0,0,.5)
+    );
+  }
+
+  .mt-home #grid .cover-placeholder {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(145deg, #492136, #17151e 65%, #2b1a28);
+  }
+
+  .mt-home #grid .book-meta {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 10px 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .mt-home #grid .book-meta h3 {
+    margin: 0 0 6px;
+    color: #fff7fb;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .mt-home #grid .book-meta p {
+    margin: 0;
+    color: #c4b6c3;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* 4. CĂN CHỈNH 10 THỂ LOẠI */
+  .mt-home #genreFilters.genre-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mt-home #genreFilters .genre-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    min-height: 78px;
+    padding: 12px 5px;
+    border: 1px solid #382a38;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #201923, #131116);
+    color: #fff7fb;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .mt-home #genreFilters .genre-tile span {
+    color: #ff5c9b;
+    font-size: 21px;
+    line-height: 1.1;
+  }
+
+  .mt-home #genreFilters .genre-tile strong {
+    display: block;
+    color: #fff7fb;
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .mt-home #genreFilters .genre-tile:hover,
+  .mt-home #genreFilters .genre-tile.active {
+    border-color: #ff5c9b;
+    background: #351722;
+    color: #fff;
+    box-shadow: 0 5px 20px rgba(237,54,87,.12);
+  }
+
+  /* 5. CĂN CHỈNH THANH LỌC NHANH */
+  .mt-home .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mt-home .filters .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .mt-home .filters .chip {
+    padding: 8px 12px;
+    border: 1px solid #382a38;
+    border-radius: 999px;
+    background: #17131b;
+    color: #f4e7ef;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .mt-home .filters .chip.active,
+  .mt-home .filters .chip:hover {
+    border-color: #ff5c9b;
+    background: #482033;
+    color: #fff;
+  }
+
+  .mt-home .filters select {
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #382a38;
+    border-radius: 9px;
+    background: #17131b;
+    color: #fff7fb;
+  }
+
+  /* 6. CHỈ THU NHỎ LƯỚI TRÊN LAPTOP */
+  @media (min-width: 701px) and (max-width: 1100px) {
+    .mt-home #grid.book-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .mt-home #genreFilters.genre-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .mt-home .hero-support {
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+      gap: 20px;
+    }
+
+    body > .topbar {
+      gap: 14px;
+    }
+
+    body > .topbar nav {
+      gap: 12px;
+    }
+  }
+}
