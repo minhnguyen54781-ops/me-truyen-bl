@@ -1298,3 +1298,222 @@ button {
     font-size: 20px;
   }
 }
+
+/* =====================================================
+   MÊ TRUYỆN — KHẮC PHỤC ẢNH BÌA PHÓNG TO
+   Chỉ áp dụng cho danh sách truyện ở trang chủ.
+===================================================== */
+
+/* Không để kích thước nội dung vượt khỏi màn hình */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Khung thư viện */
+#grid.book-grid,
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px 18px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+
+/* Mỗi thẻ truyện */
+#grid .book-card,
+.book-grid .book-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Khung ảnh bìa: luôn giữ tỷ lệ dọc */
+#grid .cover,
+.book-grid .cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  max-width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #17131a;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 145, 173, 0.2);
+  border-radius: 12px;
+}
+
+/* Ảnh bìa không được tự mở rộng ra ngoài khung */
+#grid .cover-photo,
+.book-grid .cover-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: inherit;
+}
+
+/* Nội dung dự phòng khi truyện chưa có ảnh */
+#grid .cover-placeholder,
+.book-grid .cover-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(
+    145deg,
+    var(--c1, #8d2541),
+    var(--c2, #202943)
+  );
+}
+
+#grid .cover-art,
+.book-grid .cover-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Tên truyện */
+#grid .book-meta,
+.book-grid .book-meta {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 2px 0;
+  overflow-wrap: anywhere;
+}
+
+#grid .book-meta h3,
+.book-grid .book-meta h3 {
+  margin: 0 0 5px;
+  color: #f7f4f6;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+#grid .book-meta p,
+.book-grid .book-meta p {
+  margin: 0;
+  color: #aaa6b1;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Nút thể loại */
+#genreFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+}
+
+#genreFilters .chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  max-width: 100%;
+  padding: 9px 15px;
+  border: 1px solid #343039;
+  border-radius: 999px;
+  background: #171419;
+  color: #d8d1d8;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#genreFilters .chip.active,
+#genreFilters .chip:hover {
+  border-color: #f05288;
+  background: #e93670;
+  color: #fff;
+}
+
+/* Bộ lọc và sắp xếp */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.filters select {
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #343039;
+  border-radius: 9px;
+  background: #171419;
+  color: #fff;
+}
+
+/* Máy tính bảng */
+@media (max-width: 1050px) {
+  #grid.book-grid,
+  .book-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 700px) {
+  #grid.book-grid,
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 360px) {
+  #grid.book-grid,
+  .book-grid {
+    gap: 14px 8px;
+  }
+
+  #grid .book-meta h3,
+  .book-grid .book-meta h3 {
+    font-size: 12px;
+  }
+}
