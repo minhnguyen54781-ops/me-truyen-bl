@@ -212,17 +212,16 @@
 <script>
   document.getElementById('mt-footer-year').textContent =
     new Date().getFullYear();
+
+<script>
+(function () {
+  var year = document.getElementById('mt-footer-year');
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+})();
 </script>
 
-  (function () {
-    var year = document.getElementById('mt-footer-year');
-    if (year) year.textContent = new Date().getFullYear();
-  })();
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/db.js"></script>
-<script src="assets/js/app.js"></script>
 
 </body>
 </html>
