@@ -395,3 +395,189 @@ img {
     transition: none;
   }
 }
+
+/* =========================================
+   MÊ TRUYỆN - FIX ẢNH BỊ PHÓNG TO TRANG ĐỌC
+   Giữ nguyên HTML, JavaScript và Supabase
+========================================= */
+
+/* Không cho nội dung tràn khỏi màn hình */
+html {
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Khung đọc truyện: căn giữa */
+.reader,
+.reader-content,
+.reader-pages,
+.reader-images,
+#readerContent,
+#readerPages,
+#readerImages {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Ảnh chương truyện: hiện đủ ảnh, không cắt */
+.reader img,
+.reader-content img,
+.reader-pages img,
+.reader-images img,
+.chapter-content img,
+#readerContent img,
+#readerPages img,
+#readerImages img,
+.reader-page img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center top;
+  margin: 0 auto;
+}
+
+/* Nếu ảnh được bọc trong từng trang */
+.reader-page,
+.reader-image,
+.chapter-image {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 0 auto 18px;
+  overflow: visible;
+  text-align: center;
+}
+
+/* Ảnh bìa tại trang chi tiết truyện */
+.detail-cover {
+  width: 100%;
+  max-width: 300px;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  min-height: 0;
+  margin-left: auto;
+  margin-right: auto;
+  background-size: contain;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* Khu vực thông tin chi tiết không ép ảnh */
+.detail {
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 30px;
+}
+
+.detail > * {
+  min-width: 0;
+}
+
+/* Thanh công cụ đọc truyện không tràn ngang */
+.reader-bar,
+.reader-bottom {
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+/* Máy tính */
+@media (min-width: 769px) {
+  .reader-content,
+  .reader-pages,
+  .reader-images,
+  #readerContent,
+  #readerPages,
+  #readerImages {
+    max-width: 900px;
+  }
+
+  .reader-content img,
+  .reader-pages img,
+  .reader-images img,
+  #readerContent img,
+  #readerPages img,
+  #readerImages img,
+  .reader-page img {
+    max-width: 100%;
+  }
+
+  .detail-cover {
+    max-width: 280px;
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 768px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .detail-cover {
+    width: min(72%, 260px);
+    max-width: 260px;
+    aspect-ratio: 2 / 3;
+    margin: 0 auto;
+  }
+
+  .reader-content,
+  .reader-pages,
+  .reader-images,
+  #readerContent,
+  #readerPages,
+  #readerImages {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .reader img,
+  .reader-content img,
+  .reader-pages img,
+  .reader-images img,
+  .chapter-content img,
+  #readerContent img,
+  #readerPages img,
+  #readerImages img,
+  .reader-page img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .reader-page,
+  .reader-image,
+  .chapter-image {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 12px;
+  }
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 380px) {
+  .detail-cover {
+    width: min(78%, 230px);
+    max-width: 230px;
+  }
+}
