@@ -1,508 +1,467 @@
-\<!doctype html>
 
-\<html lang="vi">
-\<head>
-&#x20; \<meta charset="utf-8">
-&#x20; \<meta name="viewport" content="width=device-width,initial-scale=1">
-&#x20; \<meta name="theme-color" content="#0b0b0d">
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Trang quản trị website Mê Truyện">
+  <title>Quản trị — Mê Truyện</title>
 
-&#x20; \<title>Quản trị — Mê Truyện\</title>
+  <link rel="stylesheet" href="assets/css/style.css">
 
-&#x20; \<link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .admin-wrap {
+      max-width: 1100px;
+    }
 
-&#x20; \<style>
-&#x20;   .admin-wrap {
-&#x20;     max-width: 1100px;
-&#x20;   }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 360px), 1fr)
+      );
+      gap: 20px;
+      margin-top: 20px;
+    }
 
-&#x20;   .admin-grid {
-&#x20;     display: grid;
-&#x20;     grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-&#x20;     gap: 20px;
-&#x20;   }
+    .admin-login {
+      max-width: 480px;
+      margin: 24px auto;
+    }
 
-&#x20;   .admin-login {
-&#x20;     max-width: 480px;
-&#x20;     margin: 24px auto;
-&#x20;   }
+    .admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line, #333);
+    }
 
-&#x20;   .admin-item {
-&#x20;     display: flex;
-&#x20;     align-items: center;
-&#x20;     justify-content: space-between;
-&#x20;     gap: 12px;
-&#x20;     padding: 14px 0;
-&#x20;     border-bottom: 1px solid var(--line, #333);
-&#x20;   }
+    .admin-item small {
+      display: block;
+      color: var(--muted, #aaa);
+      margin-top: 5px;
+    }
 
-&#x20;   .admin-item small {
-&#x20;     display: block;
-&#x20;     color: var(--muted, #aaa);
-&#x20;     margin-top: 5px;
-&#x20;   }
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-&#x20;   .admin-actions {
-&#x20;     display: flex;
-&#x20;     gap: 8px;
-&#x20;     flex-wrap: wrap;
-&#x20;   }
+    .admin-actions button,
+    .cover-remove {
+      cursor: pointer;
+    }
 
-&#x20;   .admin-actions button {
-&#x20;     cursor: pointer;
-&#x20;   }
+    .hidden {
+      display: none !important;
+    }
 
-&#x20;   .hidden {
-&#x20;     display: none !important;
-&#x20;   }
+    .danger {
+      background: #7d2038 !important;
+      color: #fff !important;
+    }
 
-&#x20;   .chapter-editor {
-&#x20;     border: 1px solid var(--line, #333);
-&#x20;     border-radius: 12px;
-&#x20;     padding: 12px;
-&#x20;     margin: 12px 0;
-&#x20;   }
+    .admin-note {
+      font-size: .92rem;
+      color: var(--muted, #aaa);
+    }
 
-&#x20;   .chapter-editor h3 {
-&#x20;     margin: 0 0 8px;
-&#x20;   }
+    .cover-upload-box {
+      margin-top: 10px;
+      padding: 14px;
+      border: 1px dashed var(--line, #555);
+      border-radius: 12px;
+    }
 
-&#x20;   .danger {
-&#x20;     background: #7d2038 !important;
-&#x20;     color: #fff !important;
-&#x20;   }
+    .cover-file-input {
+      padding: 10px;
+      cursor: pointer;
+    }
 
-&#x20;   .admin-note {
-&#x20;     font-size: .92rem;
-&#x20;     color: var(--muted, #aaa);
-&#x20;     line-height: 1.7;
-&#x20;   }
+    .cover-preview-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
 
-&#x20;   .story-textarea {
-&#x20;     min-height: 320px;
-&#x20;     line-height: 1.9;
-&#x20;     resize: vertical;
-&#x20;     white-space: pre-wrap;
-&#x20;   }
+    .cover-preview {
+      display: block;
+      width: 150px;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background: #202027;
+      border: 1px solid var(--line, #555);
+      border-radius: 10px;
+    }
 
-&#x20;   .chapter-details {
-&#x20;     margin: 16px 0;
-&#x20;     padding: 14px;
-&#x20;     border: 1px solid var(--line, #333);
-&#x20;     border-radius: 12px;
-&#x20;   }
+    .cover-preview-info {
+      flex: 1;
+      min-width: 160px;
+    }
 
-&#x20;   .chapter-details summary {
-&#x20;     cursor: pointer;
-&#x20;     font-weight: 600;
-&#x20;   }
+    .cover-preview-info p {
+      margin-top: 0;
+    }
 
-&#x20;   .chapter-details-content {
-&#x20;     margin-top: 16px;
-&#x20;   }
+    .status-message {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
 
-&#x20;   .admin-wrap input,
-&#x20;   .admin-wrap textarea,
-&#x20;   .admin-wrap select {
-&#x20;     max-width: 100%;
-&#x20;     box-sizing: border-box;
-&#x20;   }
+    .btn:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
 
-&#x20;   @media (max-width: 520px) {
-&#x20;     .admin-grid {
-&#x20;       grid-template-columns: minmax(0, 1fr);
-&#x20;     }
+    .chapter-editor {
+      border: 1px solid var(--line, #333);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+    }
 
-&#x20;     .admin-item {
-&#x20;       align-items: flex-start;
-&#x20;       flex-direction: column;
-&#x20;     }
-&#x20;   }
-&#x20; \</style>
+    .chapter-editor h3 {
+      margin: 0 0 8px;
+    }
 
-\</head>
+    @media (max-width: 600px) {
+      .admin-item {
+        align-items: flex-start;
+        flex-direction: column;
+      }
 
-\<body>
+      .cover-preview {
+        width: 120px;
+      }
+    }
+  </style>
+</head>
 
-&#x20; \<!-- THANH ĐIỀU HƯỚNG -->
+<body>
 
-&#x20; \<header class="topbar">
-&#x20;   \<a class="brand" href="index.html">
-&#x20;     MÊ \<span>TRUYỆN\</span>
-&#x20;   \</a>
+  <!-- HEADER -->
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      MÊ <span>TRUYỆN</span>
+    </a>
 
-```
-<nav>
-  <a href="index.html">← Xem website</a>
-</nav>
-```
+    <nav>
+      <a href="index.html">← Xem website</a>
+    </nav>
+  </header>
 
-&#x20; \</header>
+  <main class="wrap admin-wrap">
 
-&#x20; \<main class="wrap admin-wrap">
+    <span class="eyebrow">QUẢN LÝ NỘI DUNG</span>
+    <h1>Quản trị thư viện</h1>
 
-```
-<span class="eyebrow">QUẢN LÝ NỘI DUNG</span>
+    <!-- ĐĂNG NHẬP -->
+    <section id="loginPanel" class="panel admin-login">
 
-<h1>Quản trị thư viện</h1>
+      <h2>Đăng nhập quản trị</h2>
 
-<!-- ĐĂNG NHẬP -->
-<section id="loginPanel" class="panel admin-login">
+      <p class="muted">
+        Đăng nhập bằng tài khoản đã được cấp quyền quản trị trong Supabase.
+      </p>
 
-  <h2>Đăng nhập quản trị</h2>
+      <form id="loginForm">
 
-  <p class="muted">
-    Đăng nhập bằng tài khoản đã tạo trong Supabase Authentication.
-  </p>
-
-  <form id="loginForm">
-
-    <label for="email">Email</label>
-
-    <input
-      id="email"
-      type="email"
-      autocomplete="username"
-      required
-      placeholder="email@example.com"
-    >
-
-    <label for="password">Mật khẩu</label>
-
-    <input
-      id="password"
-      type="password"
-      autocomplete="current-password"
-      required
-      placeholder="Mật khẩu Supabase"
-    >
-
-    <div class="btn-row">
-      <button class="btn primary" type="submit">
-        Đăng nhập
-      </button>
-    </div>
-
-    <p
-      id="loginMessage"
-      class="status-message"
-      role="status"
-    ></p>
-
-  </form>
-</section>
-
-<!-- KHU VỰC QUẢN TRỊ -->
-<section id="adminPanel" class="hidden">
-
-  <div class="notice">
-    Dữ liệu được lưu trực tiếp trên Supabase và có thể hiển thị
-    trên website sau khi tải lại. Bạn có thể đăng truyện chữ mà
-    không cần ảnh chương. Chỉ đăng nội dung bạn sở hữu hoặc được cấp phép.
-  </div>
-
-  <div class="btn-row">
-
-    <span id="signedInAs" class="muted"></span>
-
-    <button
-      id="logoutBtn"
-      class="btn secondary"
-      type="button"
-    >
-      Đăng xuất
-    </button>
-
-    <button
-      id="refreshBtn"
-      class="btn secondary"
-      type="button"
-    >
-      Tải lại thư viện
-    </button>
-
-  </div>
-
-  <div class="admin-grid">
-
-    <!-- BIỂU MẪU THÊM VÀ SỬA TRUYỆN -->
-    <section class="panel">
-
-      <h2 id="formTitle">Thêm truyện mới</h2>
-
-      <form id="storyForm">
-
-        <input id="editId" type="hidden">
-
-        <!-- THÔNG TIN TRUYỆN -->
-
-        <label for="title">Tên truyện *</label>
-
+        <label for="email">Email</label>
         <input
-          id="title"
+          id="email"
+          type="email"
+          autocomplete="username"
           required
-          maxlength="160"
-          placeholder="Ví dụ: Mùa Đông Năm Ấy, Anh Yêu Em"
+          placeholder="email@example.com"
         >
 
-        <label for="author">Tác giả</label>
-
+        <label for="password">Mật khẩu</label>
         <input
-          id="author"
-          placeholder="Tên tác giả"
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          placeholder="Mật khẩu Supabase"
         >
 
-        
-<label>Thể loại truyện *</label>
+        <div class="btn-row">
+          <button class="btn primary" type="submit">
+            Đăng nhập
+          </button>
+        </div>
 
-<input type="hidden" id="genres" name="genres">
+        <p
+          id="loginMessage"
+          class="status-message"
+          role="status"
+          aria-live="polite"
+        ></p>
 
-<div class="genre-picker" id="genrePicker">
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Ngọt Sủng">
-    <span>💗 Ngọt Sủng</span>
-  </label>
+      </form>
+    </section>
 
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Ngược Tâm">
-    <span>💔 Ngược Tâm</span>
-  </label>
+    <!-- KHU VỰC QUẢN TRỊ -->
+    <section id="adminPanel" class="hidden">
 
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Hiện Đại">
-    <span>🏙️ Hiện Đại</span>
-  </label>
+      <div class="notice">
+        Truyện được lưu trực tiếp trên Supabase.
+        Bạn có thể chọn ảnh bìa từ máy tính, xem trước và tải ảnh lên
+        khi lưu truyện. Chỉ đăng nội dung bạn có quyền sử dụng.
+      </div>
 
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Cổ Trang">
-    <span>🏯 Cổ Trang</span>
-  </label>
+      <div class="btn-row">
+        <span id="signedInAs" class="muted"></span>
 
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Huyền Huyễn">
-    <span>✨ Huyền Huyễn</span>
-  </label>
-
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Hành Động">
-    <span>⚔️ Hành Động</span>
-  </label>
-
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Hài Hước">
-    <span>😂 Hài Hước</span>
-  </label>
-
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Tâm Lý">
-    <span>🧠 Tâm Lý</span>
-  </label>
-
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Xuyên Không">
-    <span>🌀 Xuyên Không</span>
-  </label>
-
-  <label class="genre-option">
-    <input type="checkbox" name="genreChoice" value="Sinh Tồn">
-    <span>🔥 Sinh Tồn</span>
-  </label>
-</div>
-
-<p class="small">Có thể chọn nhiều thể loại cho cùng một truyện.</p>
-<p class="small" id="genreStatus" aria-live="polite"></p>
-
-        <label for="status">Trạng thái</label>
-
-        <select id="status">
-          <option>Đang cập nhật</option>
-          <option>Hoàn thành</option>
-          <option>Tạm ngưng</option>
-        </select>
-
-        <label for="coverImage">URL ảnh bìa</label>
-
-        <input
-         
-<!-- ẢNH BÌA TRUYỆN -->
-<label for="coverImage">URL ảnh bìa (không bắt buộc)</label>
-<input
-  id="coverImage"
-  type="url"
-  placeholder="https://... (nếu có link ảnh)"
->
-
-<label for="coverFile">Hoặc tải ảnh bìa từ máy tính</label>
-<input
-  id="coverFile"
-  type="file"
-  accept="image/jpeg,image/png,image/webp"
->
-
-<p class="admin-note">
-  Chọn ảnh JPG, PNG hoặc WebP, tối đa 15 MB.
-  Ảnh sẽ được tải lên khi bạn nhấn Lưu truyện.
-</p>
-
-<div id="coverPreviewWrap" hidden style="margin:12px 0;">
-  <img
-    id="coverPreview"
-    alt="Xem trước ảnh bìa truyện"
-    style="display:block;width:140px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid #555;margin-bottom:10px;"
-  >
-
-  <button
-    id="removeCoverImage"
-    class="btn secondary"
-    type="button"
-  >
-    Bỏ ảnh bìa
-  </button>
-</div>
-
-<p id="coverUploadMessage" class="status-message" role="status"></p>
-
-        <label for="description">Giới thiệu truyện</label>
-
-        <textarea
-          id="description"
-          rows="5"
-          placeholder="Nhập phần giới thiệu, tóm tắt cốt truyện..."
-        ></textarea>
-
-        <hr>
-
-        <!-- THÊM CHƯƠNG TRUYỆN CHỮ -->
-
-        <h3>Thêm chương truyện</h3>
-
-        <p class="admin-note">
-          Nhập tên chương và nội dung truyện vào biểu mẫu bên dưới.
-          Nếu đăng truyện chữ, bạn không cần nhập URL ảnh.
-        </p>
-
-        <label for="chapterTitle">Tên chương</label>
-
-        <input
-          id="chapterTitle"
-          value="Chương 1"
-          placeholder="Ví dụ: Chương 1 - Cuộc gặp gỡ"
+        <button
+          id="refreshBtn"
+          class="btn secondary"
+          type="button"
         >
+          Tải lại thư viện
+        </button>
 
-        <label for="chapterText">Nội dung truyện chữ</label>
+        <button
+          id="logoutBtn"
+          class="btn secondary"
+          type="button"
+        >
+          Đăng xuất
+        </button>
+      </div>
 
-        <textarea
-          id="chapterText"
-          class="story-textarea"
-          rows="16"
-          placeholder="Dán toàn bộ nội dung chương truyện vào đây..."
-        ></textarea>
+      <div class="admin-grid">
 
-        <!-- ẢNH CHƯƠNG KHÔNG BẮT BUỘC -->
+        <!-- FORM THÊM / SỬA TRUYỆN -->
+        <section class="panel">
 
-        <details class="chapter-details">
+          <h2 id="formTitle">Thêm truyện mới</h2>
 
-          <summary>
-            Tùy chọn: Thêm ảnh cho chương
-          </summary>
+          <form id="storyForm">
 
-          <div class="chapter-details-content">
+            <input id="editId" type="hidden">
+
+            <label for="title">Tên truyện *</label>
+            <input
+              id="title"
+              required
+              maxlength="160"
+              placeholder="Tên truyện BL"
+            >
+
+            <label for="author">Tác giả</label>
+            <input
+              id="author"
+              placeholder="Tên tác giả"
+            >
+
+            <label for="genres">
+              Thể loại (phân cách bằng dấu phẩy)
+            </label>
+
+            <input
+              id="genres"
+              value="BL, Manhwa Hàn Quốc"
+              placeholder="BL, Hàn Quốc, Hiện đại"
+            >
+
+            <label for="status">Trạng thái</label>
+
+            <select id="status">
+              <option>Đang cập nhật</option>
+              <option>Hoàn thành</option>
+              <option>Tạm ngưng</option>
+            </select>
+
+            <!-- ẢNH BÌA -->
+            <hr>
+
+            <h3>Ảnh bìa truyện</h3>
+
+            <p class="admin-note">
+              Chọn ảnh trực tiếp từ máy tính. Ảnh sẽ được tải lên
+              Supabase Storage khi bạn nhấn Lưu lên Supabase.
+            </p>
+
+            <label for="coverFile">Chọn ảnh bìa từ máy tính</label>
+
+            <div class="cover-upload-box">
+
+              <input
+                id="coverFile"
+                class="cover-file-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+              >
+
+              <p class="admin-note">
+                Định dạng JPG, PNG hoặc WebP. Dung lượng tối đa 15 MB.
+                Nên dùng ảnh bìa dọc.
+              </p>
+
+              <div
+                id="coverPreviewWrap"
+                class="cover-preview-wrap"
+                hidden
+              >
+
+                <img
+                  id="coverPreview"
+                  class="cover-preview"
+                  alt="Xem trước ảnh bìa truyện"
+                >
+
+                <div class="cover-preview-info">
+
+                  <p id="coverPreviewName" class="admin-note">
+                    Ảnh xem trước
+                  </p>
+
+                  <button
+                    id="removeCover"
+                    class="btn secondary cover-remove"
+                    type="button"
+                  >
+                    Bỏ ảnh bìa
+                  </button>
+
+                </div>
+              </div>
+
+            </div>
+
+            <label for="coverImage">
+              Hoặc nhập URL ảnh bìa có sẵn
+            </label>
+
+            <input
+              id="coverImage"
+              type="url"
+              placeholder="https://..."
+            >
+
+            <p
+              id="coverUploadMessage"
+              class="status-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+            <label for="description">Giới thiệu truyện</label>
+
+            <textarea
+              id="description"
+              rows="4"
+              placeholder="Tóm tắt nội dung truyện..."
+            ></textarea>
+
+            <!-- CHƯƠNG TRUYỆN -->
+            <hr>
+
+            <h3>Thêm chương</h3>
+
+            <label for="chapterTitle">Tên chương</label>
+
+            <input
+              id="chapterTitle"
+              value="Chương 1"
+              placeholder="Chương 1"
+            >
 
             <label for="chapterImages">
-              URL ảnh chương (mỗi dòng một URL)
+              URL ảnh chương (mỗi dòng một URL, theo thứ tự)
             </label>
 
             <textarea
               id="chapterImages"
               rows="5"
-              placeholder="https://example.com/001.jpg&#10;https://example.com/002.jpg"
+              placeholder="https://.../001.jpg&#10;https://.../002.jpg"
+            ></textarea>
+
+            <label for="chapterText">
+              Nội dung chữ (không bắt buộc)
+            </label>
+
+            <textarea
+              id="chapterText"
+              rows="5"
+              placeholder="Nhập nội dung chương tại đây..."
             ></textarea>
 
             <p class="admin-note">
-              Phần này dành cho truyện tranh hoặc chương có ảnh minh họa.
-              Truyện chữ thông thường có thể bỏ qua.
+              Khi sửa truyện, các chương cũ được giữ nguyên.
+              Nếu nhập nội dung chương mới, chương đó sẽ được thêm
+              vào cuối danh sách.
             </p>
 
+            <div class="btn-row">
+
+              <button
+                id="saveStoryBtn"
+                class="btn primary"
+                type="submit"
+              >
+                Lưu lên Supabase
+              </button>
+
+              <button
+                id="resetForm"
+                class="btn secondary"
+                type="button"
+              >
+                Làm mới
+              </button>
+
+            </div>
+
+            <p
+              id="statusMessage"
+              class="status-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+          </form>
+        </section>
+
+        <!-- DANH SÁCH TRUYỆN -->
+        <section class="panel">
+
+          <h2>Truyện đã lưu online</h2>
+
+          <p class="muted">
+            Chọn Sửa để cập nhật thông tin hoặc thêm chương.
+            Xóa sẽ xóa truyện cùng danh sách chương.
+          </p>
+
+          <div id="adminList">
+            <p class="muted">Đang tải thư viện...</p>
           </div>
 
-        </details>
+        </section>
 
-        <p class="admin-note">
-          Khi sửa truyện, thông tin truyện sẽ được cập nhật.
-          Nếu muốn sửa nội dung chương cũ, hãy chọn chương tương ứng
-          trong danh sách chương hiện có. Những chương khác được giữ nguyên.
-        </p>
-
-        <!-- NÚT LƯU -->
-
-        <div class="btn-row">
-
-          <button
-            class="btn primary"
-            type="submit"
-          >
-            Lưu lên Supabase
-          </button>
-
-          <button
-            class="btn secondary"
-            type="button"
-            id="resetForm"
-          >
-            Làm mới
-          </button>
-
-        </div>
-
-        <p
-          id="statusMessage"
-          class="status-message"
-          role="status"
-        ></p>
-
-      </form>
-
-    </section>
-
-    <!-- DANH SÁCH TRUYỆN ĐÃ LƯU -->
-    <section class="panel">
-
-      <h2>Truyện đã lưu online</h2>
-
-      <p class="muted">
-        Chọn Sửa để cập nhật thông tin truyện hoặc quản lý chương.
-        Xóa sẽ xóa truyện cùng danh sách chương của truyện đó.
-      </p>
-
-      <div id="adminList">
-        <p class="muted">Đang tải...</p>
       </div>
-
     </section>
 
-  </div>
+  </main>
 
-</section>
-```
+  <footer class="footer">
+    MÊ TRUYỆN · Chỉ đăng nội dung bạn có quyền sử dụng.
+  </footer>
 
-&#x20; \</main>
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-&#x20; \<!-- CHÂN TRANG -->
+  <!-- CẤU HÌNH KẾT NỐI HIỆN CÓ -->
+  <script src="assets/js/db.js"></script>
 
-&#x20; \<footer class="footer">
-&#x20;   MÊ TRUYỆN · Chỉ đăng nội dung bạn có quyền sử dụng.
-&#x20; \</footer>
+  <!-- CHỨC NĂNG QUẢN TRỊ -->
+  <script src="assets/js/admin.js"></script>
 
-&#x20; \<!-- THƯ VIỆN SUPABASE -->
-
-&#x20; \<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-
-
-&#x20; \<!-- CẤU HÌNH SUPABASE HIỆN TẠI -->
-
-&#x20; \<script src="assets/js/db.js">\</script>
-
-&#x20; \<!-- CHỨC NĂNG QUẢN TRỊ HIỆN TẠI -->
-
-&#x20; \<script src="assets/js/admin.js">\</script>
-
-\</body> \</html>
+</body>
+</html>
