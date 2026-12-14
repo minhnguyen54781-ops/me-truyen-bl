@@ -251,15 +251,65 @@
           placeholder="Tên tác giả"
         >
 
-        <label for="genres">
-          Thể loại (phân cách bằng dấu phẩy)
-        </label>
+        
+<label>Thể loại truyện *</label>
 
-        <input
-          id="genres"
-          value="BL, Đam mỹ, Hàn Quốc"
-          placeholder="BL, Đam mỹ, Hiện đại, Tổng tài"
-        >
+<input type="hidden" id="genres" name="genres">
+
+<div class="genre-picker" id="genrePicker">
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Ngọt Sủng">
+    <span>💗 Ngọt Sủng</span>
+  </label>
+
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Ngược Tâm">
+    <span>💔 Ngược Tâm</span>
+  </label>
+
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Hiện Đại">
+    <span>🏙️ Hiện Đại</span>
+  </label>
+
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Cổ Trang">
+    <span>🏯 Cổ Trang</span>
+  </label>
+
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Huyền Huyễn">
+    <span>✨ Huyền Huyễn</span>
+  </label>
+
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Hành Động">
+    <span>⚔️ Hành Động</span>
+  </label>
+
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Hài Hước">
+    <span>😂 Hài Hước</span>
+  </label>
+
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Tâm Lý">
+    <span>🧠 Tâm Lý</span>
+  </label>
+
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Xuyên Không">
+    <span>🌀 Xuyên Không</span>
+  </label>
+
+  <label class="genre-option">
+    <input type="checkbox" name="genreChoice" value="Sinh Tồn">
+    <span>🔥 Sinh Tồn</span>
+  </label>
+</div>
+
+<p class="small">Có thể chọn nhiều thể loại cho cùng một truyện.</p>
+<p class="small" id="genreStatus" aria-live="polite"></p>
 
         <label for="status">Trạng thái</label>
 
