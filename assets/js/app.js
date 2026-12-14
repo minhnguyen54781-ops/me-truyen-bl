@@ -2,16 +2,20 @@
 'use strict';
 
 /* =====================================================
-   MÊ TRUYỆN — QUẢN LÝ DANH SÁCH TRUYỆN
-   - 10 thể loại + nút Tất cả
-   - Tải truyện từ Supabase hoặc stories.json
-   - Lọc thể loại
-   - Sắp xếp truyện
-   - Hiển thị ảnh bìa đầy đủ
-   - Giữ nguyên liên kết story.html
+   MÊ TRUYỆN — APP.JS
+   1. Hiển thị 10 thể loại + Tất cả
+   2. Lọc truyện theo thể loại
+   3. Sắp xếp truyện
+   4. Hiển thị ảnh bìa đầy đủ
+   5. Tải dữ liệu qua Supabase hoặc stories.json
+   6. Giữ nguyên đường dẫn story.html?id=...
+   7. Không thay đổi HTML, Supabase hoặc cấu trúc dữ liệu
 ===================================================== */
 
-/* 1. DỮ LIỆU VÀ CẤU HÌNH */
+
+/* =====================================================
+   PHẦN 1 — KHAI BÁO DỮ LIỆU
+===================================================== */
 
 let allStories = [];
 let activeGenre = 'Tất cả';
@@ -37,7 +41,9 @@ const genreFilters = document.getElementById('genreFilters');
 const sortSelect = document.getElementById('sort');
 
 
-/* 2. BẢO VỆ NỘI DUNG HTML */
+/* =====================================================
+   PHẦN 2 — CHUYỂN NỘI DUNG THÀNH CHUỖI AN TOÀN
+===================================================== */
 
 function esc(value = '') {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -50,7 +56,10 @@ function esc(value = '') {
 }
 
 
-/* 3. CHUẨN HÓA TÊN THỂ LOẠI */
+/* =====================================================
+   PHẦN 3 — CHUẨN HÓA TÊN THỂ LOẠI
+   Giúp so sánh tên có hoặc không có dấu tiếng Việt.
+===================================================== */
 
 function normalizeGenre(value = '') {
   return String(value)
@@ -58,12 +67,13 @@ function normalizeGenre(value = '') {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'd');
+    .replace(/đ/g, 'd');
 }
 
 
-/* 4. KIỂM TRA TRUYỆN CÓ THUỘC THỂ LOẠI ĐANG CHỌN */
+/* =====================================================
+   PHẦN 4 — KIỂM TRA THỂ LOẠI CỦA TRUYỆN
+===================================================== */
 
 function matchesGenre(story, selectedGenre) {
   if (selectedGenre === 'Tất cả') {
@@ -85,28 +95,37 @@ function matchesGenre(story, selectedGenre) {
 }
 
 
-/* 5. TẠO DANH SÁCH NÚT THỂ LOẠI */
+/* =====================================================
+   PHẦN 5 — TẠO 11 NÚT THỂ LOẠI
+   Bao gồm nút Tất cả và 10 thể loại.
+===================================================== */
 
 function renderGenreFilters() {
   if (!genreFilters) {
-    console.warn(
-      'Không tìm thấy #genreFilters trong index.html.'
+    console.error(
+      'Không tìm thấy phần tử #genreFilters trong index.html.'
     );
     return;
   }
 
-  genreFilters.innerHTML = GENRES.map(genre => `
-    <button
-      type="button"
-      class="chip ${genre === activeGenre ? 'active' : ''}"
-      data-genre="${esc(genre)}"
-      aria-pressed="${genre === activeGenre ? 'true' : 'false'}"
-    >${esc(genre)}</button>
-  `).join('');
+  genreFilters.innerHTML = GENRES.map(genre => {
+    const active = genre === activeGenre;
+
+    return `
+      <button
+        type="button"
+        class="chip${active ? ' active' : ''}"
+        data-genre="${esc(genre)}"
+        aria-pressed="${active ? 'true' : 'false'}"
+      >${esc(genre)}</button>
+    `;
+  }).join('');
 }
 
 
-/* 6. TẠO GIAO DIỆN ẢNH BÌA TRUYỆN */
+/* =====================================================
+   PHẦN 6 — MÀU NỀN DỰ PHÒNG CHO ẢNH BÌA
+===================================================== */
 
 function coverStyle(story) {
   const color1 = esc(story.color1 || '#8d2541');
@@ -116,7 +135,11 @@ function coverStyle(story) {
 }
 
 
-/* 7. TẠO THẺ TRUYỆN */
+/* =====================================================
+   PHẦN 7 — TẠO THẺ TRUYỆN
+   Ảnh gốc được hiển thị bằng thẻ img.
+   Không phóng ảnh thành nền của toàn bộ trang.
+===================================================== */
 
 function card(story) {
   const genres = Array.isArray(story.genres)
@@ -126,14 +149,17 @@ function card(story) {
   const title = story.title || 'Chưa có tên';
   const storyId = encodeURIComponent(String(story.id ?? ''));
 
-  const coverImage = typeof story.coverImage === 'string'
-    ? story.coverImage.trim()
-    : '';
+  const coverImage =
+    typeof story.coverImage === 'string'
+      ? story.coverImage.trim()
+      : '';
 
   const hasCover = Boolean(coverImage);
 
-  const coverContent = hasCover
-    ? `
+  let coverContent = '';
+
+  if (hasCover) {
+    coverContent = `
       <img
         class="cover-photo"
         src="${esc(coverImage)}"
@@ -141,14 +167,17 @@ function card(story) {
         loading="lazy"
         decoding="async"
       >
-    `
-    : `
+    `;
+  } else {
+    coverContent = `
       <div class="cover-art"></div>
+
       <div class="cover-placeholder">
         <div class="cover-mark">MÊ TRUYỆN</div>
         <div class="cover-title">${esc(title)}</div>
       </div>
     `;
+  }
 
   const genreText = genres.length
     ? genres.slice(0, 2).join(' · ')
@@ -180,58 +209,66 @@ function card(story) {
 }
 
 
-/* 8. SẮP XẾP DANH SÁCH TRUYỆN */
+/* =====================================================
+   PHẦN 8 — SẮP XẾP DANH SÁCH TRUYỆN
+   new: mới cập nhật
+   az: theo tên A-Z
+===================================================== */
 
 function sortStories(stories) {
   const list = [...stories];
   const sort = sortSelect?.value || 'new';
 
   if (sort === 'az') {
-    list.sort((a, b) =>
-      String(a.title || '').localeCompare(
+    list.sort((a, b) => {
+      return String(a.title || '').localeCompare(
         String(b.title || ''),
         'vi'
-      )
-    );
-  } else {
-    list.sort((a, b) => {
-      const dateA = Date.parse(
-        a.updatedAt || a.updated_at || ''
-      ) || 0;
-
-      const dateB = Date.parse(
-        b.updatedAt || b.updated_at || ''
-      ) || 0;
-
-      if (dateA !== dateB) {
-        return dateB - dateA;
-      }
-
-      return String(b.id ?? '').localeCompare(
-        String(a.id ?? ''),
-        'vi',
-        { numeric: true }
       );
     });
+
+    return list;
   }
+
+  list.sort((a, b) => {
+    const dateA = Date.parse(
+      a.updatedAt || a.updated_at || ''
+    ) || 0;
+
+    const dateB = Date.parse(
+      b.updatedAt || b.updated_at || ''
+    ) || 0;
+
+    if (dateA !== dateB) {
+      return dateB - dateA;
+    }
+
+    return String(b.id ?? '').localeCompare(
+      String(a.id ?? ''),
+      'vi',
+      { numeric: true }
+    );
+  });
 
   return list;
 }
 
 
-/* 9. HIỂN THỊ DANH SÁCH TRUYỆN */
+/* =====================================================
+   PHẦN 9 — CẬP NHẬT GIAO DIỆN THƯ VIỆN
+===================================================== */
 
 function render() {
   if (!grid || !count || !empty) {
     console.error(
-      'Thiếu phần tử #grid, #count hoặc #emptyLibrary trong index.html.'
+      'Thiếu #grid, #count hoặc #emptyLibrary trong index.html.'
     );
     return;
   }
 
-  const filteredStories = allStories.filter(story =>
-    matchesGenre(story, activeGenre)
-  );
+  const filteredStories = allStories.filter(story => {
+    return matchesGenre(story, activeGenre);
+  });
 
   const list = sortStories(filteredStories);
 
@@ -243,15 +280,17 @@ function render() {
   grid.hidden = list.length === 0;
 
   console.log(
-    'Mê Truyện: đã hiển thị',
+    'Mê Truyện:',
     list.length,
-    'truyện thuộc thể loại',
+    'truyện; thể loại:',
     activeGenre
   );
 }
 
 
-/* 10. XỬ LÝ KHI NHẤN NÚT THỂ LOẠI */
+/* =====================================================
+   PHẦN 10 — XỬ LÝ NHẤN NÚT THỂ LOẠI
+===================================================== */
 
 if (genreFilters) {
   genreFilters.addEventListener('click', event => {
@@ -270,6 +309,7 @@ if (genreFilters) {
           chip.dataset.genre === activeGenre;
 
         chip.classList.toggle('active', isActive);
+
         chip.setAttribute(
           'aria-pressed',
           isActive ? 'true' : 'false'
@@ -281,19 +321,31 @@ if (genreFilters) {
 }
 
 
-/* 11. XỬ LÝ SẮP XẾP */
+/* =====================================================
+   PHẦN 11 — XỬ LÝ SẮP XẾP
+===================================================== */
 
 if (sortSelect) {
-  sortSelect.addEventListener('change', render);
+  sortSelect.addEventListener('change', () => {
+    render();
+  });
 }
 
 
-/* 12. TẢI DỮ LIỆU TRUYỆN */
+/* =====================================================
+   PHẦN 12 — TẢI DỮ LIỆU TRUYỆN
+   Ưu tiên hàm mtLoadStories của assets/js/db.js.
+   Nếu không có hàm này thì tải stories.json.
+===================================================== */
 
 async function initStories() {
   try {
     if (typeof window.mtLoadStories === 'function') {
-      allStories = await window.mtLoadStories();
+      const data = await window.mtLoadStories();
+
+      allStories = Array.isArray(data)
+        ? data
+        : [];
     } else {
       const response = await fetch('stories.json');
 
@@ -305,11 +357,9 @@ async function initStories() {
 
       const data = await response.json();
 
-      allStories = Array.isArray(data) ? data : [];
-    }
-
-    if (!Array.isArray(allStories)) {
-      allStories = [];
+      allStories = Array.isArray(data)
+        ? data
+        : [];
     }
 
     console.log(
@@ -317,7 +367,6 @@ async function initStories() {
       allStories.length,
       'truyện.'
     );
-
   } catch (error) {
     console.error('Lỗi tải dữ liệu truyện:', error);
 
@@ -327,7 +376,7 @@ async function initStories() {
       empty.hidden = false;
       empty.innerHTML = `
         <h2>Chưa tải được thư viện truyện</h2>
-        <p>Vui lòng tải lại trang sau ít phút.</p>
+        <p>Vui lòng kiểm tra kết nối rồi tải lại trang.</p>
       `;
     }
   }
@@ -336,7 +385,9 @@ async function initStories() {
 }
 
 
-/* 13. KHỞI TẠO GIAO DIỆN */
+/* =====================================================
+   PHẦN 13 — KHỞI TẠO
+===================================================== */
 
 renderGenreFilters();
 initStories();
