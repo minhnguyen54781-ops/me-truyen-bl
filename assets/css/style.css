@@ -171,3 +171,76 @@
   }
 }
 
+/* Thu gọn QR ủng hộ trên banner Mê Truyện */
+.hero-support {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 36px;
+}
+
+.hero-support .hero-copy h1 {
+  font-size: clamp(38px, 4.2vw, 64px);
+}
+
+.support-art {
+  justify-content: flex-end;
+  align-self: center;
+}
+
+.support-card {
+  max-width: 320px;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.support-card h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.support-message {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.support-qr-frame {
+  max-width: 190px;
+  padding: 7px;
+  border-radius: 10px;
+}
+
+.support-thanks {
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+.support-download {
+  min-height: 38px;
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.support-scan {
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .hero-support {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .support-art {
+    justify-content: center;
+  }
+
+  .support-card {
+    max-width: 300px;
+  }
+
+  .support-qr-frame {
+    max-width: 190px;
+  }
+}
+
