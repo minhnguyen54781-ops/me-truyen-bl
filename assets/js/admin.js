@@ -43,14 +43,62 @@ function normalizeChapters(chapters) {
     : [];
 }
 
+
+function setPanelVisible(id, visible) {
+  const el = $(id);
+  if (!el) return;
+
+  el.hidden = !visible;
+  el.classList.toggle('hidden', !visible);
+  el.style.display = visible ? '' : 'none';
+}
+
+// Mặc định: chưa xác thực thì tuyệt đối không hiện khu vực quản trị.
+setPanelVisible('adminPanel', false);
+setPanelVisible('loginPanel', true);
+
 function showAdmin(user) {
+  if (!user || !user.id) {
+    hideAdmin();
+    return;
+  }
+
   currentUser = user;
-  $('loginPanel').classList.add('hidden');
-  $('adminPanel').classList.remove('hidden');
+
+  setPanelVisible('loginPanel', false);
+  setPanelVisible('adminPanel', true);
+
   $('signedInAs').textContent =
     `Đã đăng nhập: ${user.email || user.id}`;
+
   loadBooks();
 }
+
+function hideAdmin(message = '') {
+  currentUser = null;
+  books = [];
+  editingChapterIndex = null;
+
+  setPanelVisible('adminPanel', false);
+  setPanelVisible('loginPanel', true);
+
+  if ($('signedInAs')) {
+    $('signedInAs').textContent = '';
+  }
+
+  if ($('adminList')) {
+    $('adminList').innerHTML = '';
+  }
+
+  if ($('chapterManager')) {
+    $('chapterManager').innerHTML = '';
+  }
+
+  if (message) {
+    msg('loginMessage', message);
+  }
+}
+
 
 async function checkAdmin(user) {
   const { data, error } = await window.mtSupabase
