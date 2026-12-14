@@ -21,29 +21,47 @@ function esc(value = '') {
 }
 
 function coverStyle(story) {
-  if (story.coverImage) {
-    const image = esc(story.coverImage).replace(/'/g, '%27');
-    return `background-image: linear-gradient(180deg, #0000, #0009), url('${image}')`;
-  }
-
   return `--c1:${esc(story.color1 || '#8d2541')};--c2:${esc(story.color2 || '#202943')}`;
 }
 
 function card(story) {
   const genres = Array.isArray(story.genres) ? story.genres : [];
+  const title = story.title || 'Chưa có tên';
+  const hasCover = Boolean(
+    typeof story.coverImage === 'string' && story.coverImage.trim()
+  );
+
+  const coverContent = hasCover
+    ? `
+      <img
+        class="cover-photo"
+        src="${esc(story.coverImage)}"
+        alt="Ảnh bìa truyện ${esc(title)}"
+        loading="lazy"
+        decoding="async"
+      >
+    `
+    : `
+      <div class="cover-art"></div>
+      <div class="cover-placeholder">
+        <div class="cover-mark">MÊ TRUYỆN</div>
+        <div class="cover-title">${esc(title)}</div>
+      </div>
+    `;
 
   return `
     <a class="book-card" href="story.html?id=${encodeURIComponent(story.id)}">
-      <div class="cover" style="${coverStyle(story)}">
-        <div class="cover-art"></div>
-        <div>
-          <div class="cover-mark">MÊ TRUYỆN</div>
-          <div class="cover-title">${esc(story.title || 'Chưa có tên')}</div>
-        </div>
+      <div class="cover ${hasCover ? 'has-cover-image' : 'no-cover-image'}"
+           style="${coverStyle(story)}">
+        ${coverContent}
       </div>
+
       <div class="book-meta">
-        <h3>${esc(story.title || 'Chưa có tên')}</h3>
-        <p>${esc(genres.slice(0, 2).join(' · ') || 'Truyện tranh BL')} · ${esc(story.status || 'Đang cập nhật')}</p>
+        <h3>${esc(title)}</h3>
+        <p>
+          ${esc(genres.slice(0, 2).join(' · ') || 'Truyện tranh BL')}
+          · ${esc(story.status || 'Đang cập nhật')}
+        </p>
       </div>
     </a>
   `;
@@ -51,7 +69,9 @@ function card(story) {
 
 function render() {
   if (!grid || !count || !empty) {
-    console.error('Không tìm thấy grid, count hoặc emptyLibrary trong index.html.');
+    console.error(
+      'Không tìm thấy grid, count hoặc emptyLibrary trong index.html.'
+    );
     return;
   }
 
@@ -68,7 +88,10 @@ function render() {
 
   if (sort === 'az') {
     list.sort((a, b) =>
-      String(a.title || '').localeCompare(String(b.title || ''), 'vi')
+      String(a.title || '').localeCompare(
+        String(b.title || ''),
+        'vi'
+      )
     );
   } else {
     list.sort((a, b) =>
@@ -93,7 +116,7 @@ if (genreFilters) {
 
     activeGenre = button.dataset.genre;
 
-    document.querySelectorAll('.chip').forEach(chip => {
+    genreFilters.querySelectorAll('[data-genre]').forEach(chip => {
       chip.classList.toggle('active', chip === button);
     });
 
@@ -107,11 +130,9 @@ if (sortSelect) {
 
 async function initStories() {
   try {
-    // Ưu tiên lấy dữ liệu từ Supabase thông qua db.js.
     if (typeof window.mtLoadStories === 'function') {
       allStories = await window.mtLoadStories();
     } else {
-      // Dự phòng nếu db.js chưa được tải.
       const response = await fetch('stories.json');
 
       if (!response.ok) {
