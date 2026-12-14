@@ -15,3 +15,159 @@
   margin-bottom: 6px !important;
 }
 
+/* ===== BANNER ỦNG HỘ MÊ TRUYỆN ===== */
+
+.hero-support {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.78fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+}
+
+.hero-support .hero-copy {
+  min-width: 0;
+}
+
+.hero-support .hero-copy h1 {
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.hero-support .hero-copy h1 em {
+  color: #ff91ad;
+  font-style: normal;
+}
+
+.support-art {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+  height: auto;
+  padding: 8px 0;
+}
+
+.support-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  padding: 25px;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 85% 0%,
+      rgba(239, 54, 111, 0.2),
+      transparent 42%
+    ),
+    #171419;
+  border: 1px solid rgba(255, 145, 173, 0.35);
+  border-radius: 24px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.24);
+}
+
+.support-kicker {
+  color: #ff9ab5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  margin-bottom: 10px;
+}
+
+.support-card h2 {
+  font-size: 29px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.support-message {
+  color: #d4cbd1;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.support-qr-frame {
+  width: 100%;
+  max-width: 250px;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.support-qr-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.support-thanks {
+  color: #ffb4c7;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 17px 0 14px;
+}
+
+.support-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 20px;
+  color: #fff;
+  background: #ef315b;
+  border: 1px solid #ff557b;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 750;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.support-download:hover {
+  background: #ff4772;
+  transform: translateY(-2px);
+}
+
+.support-scan {
+  color: #a9a0a8;
+  font-size: 11px;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 760px) {
+  .hero-support {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .hero-support .hero-copy h1 {
+    font-size: clamp(36px, 9vw, 54px);
+  }
+
+  .support-art {
+    justify-content: center;
+  }
+
+  .support-card {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 380px) {
+  .support-card {
+    padding: 18px;
+  }
+
+  .support-card h2 {
+    font-size: 25px;
+  }
+}
+
