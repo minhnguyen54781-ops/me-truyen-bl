@@ -94,3 +94,46 @@ h1{font-size:clamp(34px,4.5vw,66px);line-height:1.08;letter-spacing:-.045em;marg
 .book-meta{min-width:0;padding:10px 2px 0}
 .book-meta h3{margin:0 0 5px;font-size:14px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
 .book-meta p{margin:0;color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+
+/* FIX: KHÓA KÍCH THƯỚC QUYỂN SÁCH TRÊN MÁY TÍNH */
+@media (min-width: 761px) {
+
+  /* Biểu tượng quyển sách ở chân trang */
+  .mt-footer .mt-book-icon {
+    display: block !important;
+    width: 54px !important;
+    height: 54px !important;
+    min-width: 54px !important;
+    max-width: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+    overflow: hidden !important;
+    flex: 0 0 54px !important;
+  }
+
+  .mt-footer .mt-book-icon svg {
+    display: block !important;
+    width: 54px !important;
+    height: 54px !important;
+    min-width: 54px !important;
+    max-width: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+  }
+
+  /* Thu gọn ảnh bìa ở trang chi tiết truyện */
+  .detail {
+    grid-template-columns: 240px minmax(0, 1fr) !important;
+    align-items: start !important;
+  }
+
+  .detail .detail-cover {
+    width: 240px !important;
+    max-width: 240px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 2 / 3 !important;
+    background-size: contain !important;
+  }
+
+}
