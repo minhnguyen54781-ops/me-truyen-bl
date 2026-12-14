@@ -555,13 +555,28 @@ document.addEventListener('click', async e => {
 $('resetForm').addEventListener('click', resetForm);
 $('refreshBtn').addEventListener('click', loadBooks);
 
+
 $('logoutBtn').addEventListener('click', async () => {
-  await window.mtSupabase.auth.signOut();
-  currentUser = null;
-  $('adminPanel').classList.add('hidden');
-  $('loginPanel').classList.remove('hidden');
-  msg('loginMessage', 'Bạn đã đăng xuất.');
+  const button = $('logoutBtn');
+  button.disabled = true;
+
+  try {
+    const { error } = await window.mtSupabase.auth.signOut();
+
+    if (error) throw error;
+
+    hideAdmin('Bạn đã đăng xuất.');
+  } catch (error) {
+    msg(
+      'loginMessage',
+      'Đăng xuất thất bại: ' + error.message,
+      true
+    );
+  } finally {
+    button.disabled = false;
+  }
 });
+
 
 ensureChapterTools();
 
