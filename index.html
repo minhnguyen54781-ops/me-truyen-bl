@@ -1,440 +1,705 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0a0f">
-  <meta name="description" content="Mê Truyện — thế giới truyện đam mỹ và những câu chuyện tình yêu đáng nhớ.">
-  <title>Mê Truyện ♡ | Đọc truyện đam mỹ</title>
+  <meta name="theme-color" content="#0b0b0e">
+  <meta name="description" content="Mê Truyện — khám phá thế giới truyện BL, manhwa và những câu chuyện tình yêu đầy cảm xúc.">
+  <title>Mê Truyện ♡ — Một thế giới, ngàn câu chuyện</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214">
+
+  <style>
+    /* BỐ CỤC RIÊNG CHO TRANG CHỦ */
+    .mt-home {
+      width: min(92%, 1320px);
+      margin-inline: auto;
+    }
+
+    .mt-home .hero-support {
+      grid-template-columns: minmax(0, 1fr) minmax(270px, 350px);
+    }
+
+    .mt-home .hero-copy h1 {
+      max-width: 720px;
+    }
+
+    .mt-home .genre-section {
+      margin: 0 0 38px;
+    }
+
+    .mt-home .genre-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mt-home .genre-tile {
+      min-width: 0;
+      min-height: 78px;
+      padding: 13px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid #303039;
+      border-radius: 13px;
+      background: #171419;
+      color: #f7f4f6;
+      cursor: pointer;
+      text-align: center;
+      transition: .2s ease;
+    }
+
+    .mt-home .genre-tile span {
+      color: #ff6d9b;
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    .mt-home .genre-tile strong {
+      font-size: 11px;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .mt-home .genre-tile:hover,
+    .mt-home .genre-tile.active {
+      border-color: #ed3657;
+      background: #351722;
+      box-shadow: 0 5px 20px #ed365719;
+    }
+
+    .mt-home .hot-section {
+      margin: 0 0 50px;
+    }
+
+    .mt-home .book-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .mt-home .cover {
+      aspect-ratio: 2 / 3;
+      height: auto;
+      background-size: contain;
+    }
+
+    .mt-home .cover-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .mt-home .cover.has-cover-image:after {
+      pointer-events: none;
+    }
+
+    .mt-home .cover.no-cover-image {
+      background:
+        radial-gradient(circle at 80% 20%, #ff91ad33, transparent 38%),
+        linear-gradient(145deg, #492136, #17151e 65%, #2b1a28);
+    }
+
+    .mt-home .book-card {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mt-home .book-meta h3 {
+      overflow-wrap: anywhere;
+    }
+
+    /* CHÂN TRANG */
+    .mt-footer {
+      position: relative;
+      margin-top: 65px;
+      color: #f7f1f5;
+      background:
+        radial-gradient(ellipse at 0% 100%, #67213d55, transparent 35%),
+        radial-gradient(ellipse at 100% 0%, #72234333, transparent 30%),
+        #100b11;
+      border-top: 1px solid #542239;
+      overflow: hidden;
+    }
+
+    .mt-footer-inner {
+      width: min(92%, 1320px);
+      margin: 0 auto;
+    }
+
+    .mt-footer-main {
+      display: grid;
+      grid-template-columns: 1.15fr .8fr 1.35fr .85fr;
+      gap: 30px;
+      align-items: center;
+      padding: 38px 0 32px;
+    }
+
+    .mt-footer-col {
+      min-width: 0;
+      height: 100%;
+    }
+
+    .mt-footer-brand {
+      border-right: 1px solid #ffffff20;
+      padding-right: 25px;
+    }
+
+    .mt-footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 950;
+      letter-spacing: -1px;
+    }
+
+    .mt-footer-logo .book-icon {
+      font-size: 43px;
+      color: #fff;
+      text-shadow: 0 0 14px #ff6d9b88;
+    }
+
+    .mt-footer-logo span {
+      color: #ff6195;
+    }
+
+    .mt-footer-tagline {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #d8c7d1;
+    }
+
+    .mt-footer-line {
+      width: 45px;
+      height: 3px;
+      margin: 16px 0;
+      background: #ff6195;
+      border-radius: 10px;
+    }
+
+    .mt-footer-description {
+      color: #d3c5ce;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .mt-footer-heading {
+      margin: 0 0 15px;
+      font-size: 16px;
+      font-weight: 850;
+    }
+
+    .mt-footer-heading span {
+      color: #ff6195;
+      margin-right: 7px;
+    }
+
+    .mt-footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mt-footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #d9ccd4;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color .2s;
+    }
+
+    .mt-footer-links a:hover {
+      color: #ff91ad;
+    }
+
+    .mt-footer-respect {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 22px;
+      border: 1px solid #a6426966;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #281822, #191219);
+      box-shadow: 0 10px 35px #0003;
+    }
+
+    .mt-footer-shield {
+      flex: 0 0 auto;
+      color: #ff6195;
+      font-size: 31px;
+      line-height: 1;
+    }
+
+    .mt-footer-respect p,
+    .mt-footer-responsible p {
+      margin: 0;
+      color: #d7cbd2;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .mt-footer-responsible {
+      padding-left: 6px;
+    }
+
+    .mt-footer-heart {
+      display: block;
+      margin-bottom: 12px;
+      color: #ff6195;
+      font-size: 29px;
+      line-height: 1;
+    }
+
+    .mt-footer-bottom {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid #a6426966;
+      color: #e1d5dc;
+      font-size: 13px;
+    }
+
+    .mt-footer-bottom p {
+      margin: 0;
+    }
+
+    .mt-footer-bottom .made-with {
+      text-align: right;
+    }
+
+    .mt-footer-bottom .made-with span {
+      color: #ff6195;
+    }
+
+    @media (max-width: 1050px) {
+      .mt-home .genre-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .mt-home .book-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .mt-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mt-footer-brand {
+        border-right: 0;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .mt-home {
+        width: min(92%, 1320px);
+      }
+
+      .mt-home .hero-support {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .mt-home .support-art {
+        justify-content: center;
+      }
+
+      .mt-home .support-card {
+        max-width: 350px;
+      }
+
+      .mt-home .genre-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mt-home .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+      }
+
+      .mt-footer-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+        padding: 30px 0;
+      }
+
+      .mt-footer-respect {
+        padding: 18px;
+      }
+
+      .mt-footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 7px;
+        padding: 16px 0;
+      }
+
+      .mt-footer-bottom .made-with {
+        text-align: left;
+      }
+    }
+  </style>
 </head>
+
 <body>
-
   <!-- THANH ĐIỀU HƯỚNG -->
-  <header class="site-header">
-    <div class="container nav">
-      <a class="logo" href="index.html" aria-label="Mê Truyện trang chủ">
-        <span class="logo-mark">♡</span>
-        <span>
-          <span class="logo-name">Mê <span>Truyện</span>♡</span>
-          <small>Đọc truyện đam mỹ hay nhất</small>
-        </span>
-      </a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Mê Truyện - Trang chủ">
+      MÊ <span>TRUYỆN♡</span>
+    </a>
 
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a class="active" href="index.html">⌂ Trang chủ</a>
-        <a href="#genres">Thể loại</a>
-        <a href="#ranking">BXH</a>
-        <a href="#latest">Mới cập nhật</a>
-        <a href="#library" id="randomStory">Ngẫu nhiên</a>
-      </nav>
+    <form class="search" id="searchForm" role="search">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Tìm tên truyện, tác giả..."
+        aria-label="Tìm tên truyện hoặc tác giả"
+      >
+      <button type="submit" aria-label="Tìm kiếm">⌕</button>
+    </form>
 
-      <div class="nav-actions">
-        <button class="icon-btn" id="focusSearch" type="button" aria-label="Tìm kiếm">⌕</button>
-        <a class="icon-btn" href="admin.html" aria-label="Quản trị">♙</a>
-      </div>
-    </div>
+    <nav aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="#genreSection">Thể loại</a>
+      <a href="#library">Thư viện</a>
+    </nav>
   </header>
 
-  <main class="container">
-
-    <!-- BANNER TRUYỆN NỔI BẬT -->
-    <section class="hero" aria-label="Truyện nổi bật">
+  <main class="mt-home">
+    <!-- BANNER GIỚI THIỆU VÀ QR ỦNG HỘ -->
+    <section class="hero hero-support" id="home">
       <div class="hero-copy">
-        <span class="pill">✦ Truyện nổi bật</span>
+        <span class="eyebrow">MÊ TRUYỆN — BL &amp; MANHWA</span>
 
         <h1>
-          Dưới Màn Mưa Seoul,
-          <em>Anh Vẫn Là Người Em Yêu ♡</em>
+          Một thế giới.<br>
+          <em>Ngàn câu chuyện.</em>
         </h1>
 
         <p>
-          Một cuộc gặp gỡ dưới cơn mưa Seoul, mở ra câu chuyện tình yêu
-          đầy tổn thương nhưng cũng ngọt ngào đến day dứt...
+          Góc nhỏ dành cho những câu chuyện tình yêu, bí mật
+          và những trái tim tìm thấy nhau.
         </p>
 
-        <a class="btn" id="heroRead" href="#library">▤ Đọc ngay →</a>
+        <a class="btn primary" href="#library">
+          Khám phá thư viện ↗
+        </a>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-cover" id="heroCover"></div>
-        <div class="hero-dots"><i></i><i></i><i></i><i></i></div>
-      </div>
-    </section>
+      <aside class="support-art" aria-label="Ủng hộ Mê Truyện">
+        <div class="support-card">
+          <div class="support-kicker">MÊ TRUYỆN ♡</div>
+          <h2>Ủng hộ mình</h2>
 
-    <!-- THỂ LOẠI -->
-    <section class="genres" id="genres" aria-label="Thể loại">
-      <a class="genre" href="#library" data-genre="Đam mỹ">
-        <span>♡</span>Đam mỹ
-      </a>
-      <a class="genre" href="#library" data-genre="Hiện đại">
-        <span>♨</span>Hiện đại
-      </a>
-      <a class="genre" href="#library" data-genre="Cổ trang">
-        <span>♜</span>Cổ trang
-      </a>
-      <a class="genre" href="#library" data-genre="Xuyên thư">
-        <span>♧</span>Xuyên thư
-      </a>
-      <a class="genre" href="#library" data-genre="Trọng sinh">
-        <span>✧</span>Trọng sinh
-      </a>
-      <a class="genre" href="#library" data-genre="Hệ thống">
-        <span>❧</span>Hệ thống
-      </a>
-      <a class="genre" href="#library" data-genre="Vô hạn lưu">
-        <span>♡</span>Vô hạn lưu
-      </a>
-      <a class="genre" href="#library">
-        <span>▦</span>Tất cả thể loại
-      </a>
-    </section>
+          <p class="support-message">
+            Chung tay duy trì và phát triển Mê Truyện,
+            để những câu chuyện hay tiếp tục được kể.
+          </p>
 
-    <!-- DANH SÁCH TRUYỆN -->
-    <section class="section" id="library">
-      <div class="section-title">
-        <h2><span>♡</span> Truyện Hot Hôm Nay</h2>
-        <a class="more" href="#library">Xem thêm →</a>
-      </div>
-
-      <div class="book-grid" id="grid">
-        <div class="empty">Đang tải thư viện truyện...</div>
-      </div>
-    </section>
-
-    <!-- BẢNG XẾP HẠNG VÀ MỚI CẬP NHẬT -->
-    <div class="lower-grid">
-      <section class="panel" id="ranking">
-        <h2><span class="pink-text">🏆</span> BXH Tuần</h2>
-        <div id="rankingList">
-          <div class="ranking">
-            <span class="rank-num gold">1</span>
-            Đang tải bảng xếp hạng...
+          <div class="support-qr-frame">
+            <img
+              class="support-qr-image"
+              src="assets/images/qr-support.png"
+              alt="Mã QR ủng hộ Mê Truyện"
+              loading="lazy"
+            >
           </div>
-        </div>
-      </section>
 
-      <section class="panel" id="latest">
-        <div class="section-title">
-          <h2><span class="pink-text">▤</span> Mới Cập Nhật</h2>
-          <a class="more" href="#library">Xem thêm →</a>
+          <p class="support-thanks">
+            Mỗi sự ủng hộ của bạn đều là động lực quý giá. ♡
+          </p>
+
+          <a
+            class="support-download"
+            href="assets/images/qr-support.png"
+            download="me-truyen-qr.png"
+          >
+            ↓ Tải mã QR PNG
+          </a>
+
+          <p class="support-scan">
+            Quét mã bằng ứng dụng ngân hàng
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 10 THỂ LOẠI -->
+    <section class="genre-section" id="genreSection">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">KHÁM PHÁ</span>
+          <h2>Thể loại truyện</h2>
+        </div>
+      </div>
+
+      <div class="genre-grid" id="genreFilters">
+        <button class="genre-tile active chip" type="button" data-genre="Tất cả">
+          <span>▦</span>
+          <strong>Tất cả</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Ngọt Sủng">
+          <span>♡</span>
+          <strong>Ngọt Sủng</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Ngược Tâm">
+          <span>♥</span>
+          <strong>Ngược Tâm</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Hiện Đại">
+          <span>♙</span>
+          <strong>Hiện Đại</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Cổ Trang">
+          <span>♜</span>
+          <strong>Cổ Trang</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Huyền Huyễn">
+          <span>✧</span>
+          <strong>Huyền Huyễn</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Hành Động">
+          <span>⚔</span>
+          <strong>Hành Động</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Hài Hước">
+          <span>☻</span>
+          <strong>Hài Hước</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Tâm Lý">
+          <span>❋</span>
+          <strong>Tâm Lý</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Xuyên Không">
+          <span>✦</span>
+          <strong>Xuyên Không</strong>
+        </button>
+
+        <button class="genre-tile chip" type="button" data-genre="Sinh Tồn">
+          <span>◈</span>
+          <strong>Sinh Tồn</strong>
+        </button>
+      </div>
+    </section>
+
+    <!-- THƯ VIỆN TRUYỆN -->
+    <section id="library" class="hot-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">THƯ VIỆN CỦA BẠN</span>
+          <h2>Truyện dành cho bạn</h2>
         </div>
 
-        <div id="latestList">
-          <div class="updated-row">Đang tải chương mới...</div>
-        </div>
-      </section>
-    </div>
+        <span id="count" class="muted">Đang tải truyện...</span>
+      </div>
 
+      <div class="filters">
+        <div class="chips" aria-label="Lọc thể loại nhanh">
+          <button class="chip active" type="button" data-quick-genre="Tất cả">
+            Tất cả
+          </button>
+          <button class="chip" type="button" data-quick-genre="Ngọt Sủng">
+            Ngọt Sủng
+          </button>
+          <button class="chip" type="button" data-quick-genre="Ngược Tâm">
+            Ngược Tâm
+          </button>
+          <button class="chip" type="button" data-quick-genre="Hiện Đại">
+            Hiện Đại
+          </button>
+          <button class="chip" type="button" data-quick-genre="Cổ Trang">
+            Cổ Trang
+          </button>
+          <button class="chip" type="button" data-quick-genre="Huyền Huyễn">
+            Huyền Huyễn
+          </button>
+          <button class="chip" type="button" data-quick-genre="Hành Động">
+            Hành Động
+          </button>
+          <button class="chip" type="button" data-quick-genre="Hài Hước">
+            Hài Hước
+          </button>
+          <button class="chip" type="button" data-quick-genre="Tâm Lý">
+            Tâm Lý
+          </button>
+          <button class="chip" type="button" data-quick-genre="Xuyên Không">
+            Xuyên Không
+          </button>
+          <button class="chip" type="button" data-quick-genre="Sinh Tồn">
+            Sinh Tồn
+          </button>
+        </div>
+
+        <select id="sort" aria-label="Sắp xếp truyện">
+          <option value="new">Mới cập nhật</option>
+          <option value="az">Tên A–Z</option>
+        </select>
+      </div>
+
+      <div id="grid" class="book-grid"></div>
+
+      <div id="emptyLibrary" class="empty" hidden>
+        Chưa tìm thấy truyện thuộc thể loại này.
+      </div>
+    </section>
   </main>
 
-  <!-- CHÂN TRANG 4 CỘT -->
-  <footer class="site-footer">
-    <div class="footer-decoration" aria-hidden="true">✿</div>
+  <!-- CHÂN TRANG -->
+  <footer class="mt-footer" id="footer">
+    <div class="mt-footer-inner">
+      <div class="mt-footer-main">
 
-    <div class="container footer-main">
+        <section class="mt-footer-col mt-footer-brand">
+          <a href="index.html" class="mt-footer-logo">
+            <span class="book-icon">♧</span>
+            <span>MÊ<br>TRUYỆN♡</span>
+          </a>
 
-      <section class="footer-intro">
-        <a class="footer-brand" href="index.html">
-          ♡ Mê <span>Truyện♡</span>
-        </a>
+          <div class="mt-footer-tagline">A LITTLE WORLD OF STORIES</div>
+          <div class="mt-footer-line"></div>
 
-        <div class="footer-tagline">A LITTLE WORLD OF STORIES</div>
-        <div class="footer-rule"></div>
+          <p class="mt-footer-description">
+            Mỗi câu chuyện là một thế giới.<br>
+            Mỗi cảm xúc là một hành trình. ♡
+          </p>
+        </section>
 
-        <p class="footer-desc">
-          Mỗi câu chuyện là một thế giới.<br>
-          Mỗi cảm xúc là một hành trình. ♡
-        </p>
-      </section>
+        <section class="mt-footer-col">
+          <h3 class="mt-footer-heading">
+            <span>▦</span> KHÁM PHÁ
+          </h3>
 
-      <section class="footer-explore">
-        <h3 class="footer-heading">
-          <span class="footer-heading-icon">▦</span> KHÁM PHÁ
-        </h3>
+          <nav class="mt-footer-links" aria-label="Liên kết chân trang">
+            <a href="index.html"><span>⌂</span> Trang chủ</a>
+            <a href="#searchForm"><span>⌕</span> Tìm truyện</a>
+            <a href="#library"><span>▤</span> Thư viện</a>
+            <a href="#genreSection"><span>▱</span> Thể loại</a>
+            <a href="#library"><span>★</span> Truyện nổi bật</a>
+            <a href="#library"><span>◇</span> Truyện mới</a>
+          </nav>
+        </section>
 
-        <div class="footer-links">
-          <a href="index.html"><span>⌂</span> Trang chủ</a>
-          <a href="#library" id="footerSearch"><span>⌕</span> Tìm truyện</a>
-          <a href="#library"><span>▤</span> Thư viện</a>
-          <a href="#genres"><span>▱</span> Thể loại</a>
-          <a href="#ranking"><span>★</span> Truyện nổi bật</a>
-          <a href="#latest"><span>◇</span> Truyện mới</a>
-        </div>
-      </section>
+        <section class="mt-footer-col mt-footer-respect">
+          <div class="mt-footer-shield">♢</div>
+          <div>
+            <h3 class="mt-footer-heading">Tôn trọng tác giả</h3>
+            <p>
+              Hãy tôn trọng công sức sáng tạo và quyền của chủ sở hữu.
+              Vui lòng không sao chép hoặc đăng tải lại nội dung khi
+              chưa được cho phép, trừ trường hợp pháp luật có quy định khác.
+            </p>
+          </div>
+        </section>
 
-      <section class="respect-card">
-        <h3><span class="respect-icon">♢</span> Tôn trọng tác giả</h3>
+        <section class="mt-footer-col mt-footer-responsible">
+          <span class="mt-footer-heart">♡</span>
+          <h3 class="mt-footer-heading">Đọc có trách nhiệm</h3>
+          <p>
+            Ủng hộ tác giả và lan tỏa văn hóa đọc tích cực. ♡
+          </p>
+        </section>
+
+      </div>
+
+      <div class="mt-footer-bottom">
         <p>
-          Hãy tôn trọng công sức sáng tạo và quyền của chủ sở hữu.
-          Vui lòng không sao chép hoặc đăng tải lại nội dung khi chưa
-          được cho phép, trừ trường hợp pháp luật có quy định khác.
+          © <span id="mt-footer-year">2026</span>
+          <strong>Mê Truyện.</strong> Bảo lưu các quyền hợp pháp.
         </p>
-      </section>
 
-      <section class="responsible">
-        <h3><span class="respect-icon">♡</span> Đọc có trách nhiệm</h3>
-        <p>
-          Ủng hộ tác giả và lan tỏa văn hóa đọc tích cực. ♡
+        <p class="made-with">
+          Made with <span>♡</span> for readers
         </p>
-      </section>
-
-    </div>
-
-    <div class="container footer-bottom">
-      <span>
-        © <span id="year"></span>
-        <b>Mê Truyện.</b> Bảo lưu các quyền hợp pháp.
-      </span>
-      <span>Made with <span class="heart">♡</span> for readers</span>
+      </div>
     </div>
   </footer>
 
-  <!-- KẾT NỐI DỮ LIỆU -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/db.js"></script>
-
-  <!-- CHỨC NĂNG TRANG CHỦ -->
+  <!-- TẢI SUPABASE VÀ DỮ LIỆU TRUYỆN -->
   <script>
-    'use strict';
-
     (function () {
-      const $ = selector => document.querySelector(selector);
+      var year = document.getElementById('mt-footer-year');
+      if (year) year.textContent = new Date().getFullYear();
 
-      const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[char]));
+      /*
+       * Đồng bộ bộ lọc thể loại nhanh với bộ lọc chính.
+       * Bộ lọc chính vẫn do assets/js/app.js xử lý.
+       */
+      document.querySelectorAll('[data-quick-genre]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var genre = button.getAttribute('data-quick-genre');
+          var mainButton = document.querySelector(
+            '#genreFilters [data-genre="' + genre + '"]'
+          );
 
-      let allStories = [];
+          if (mainButton) mainButton.click();
 
-      const yearElement = $('#year');
-      if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-      }
-
-      // Hộp tìm kiếm
-      const searchBox = document.createElement('input');
-      searchBox.type = 'search';
-      searchBox.placeholder = 'Tìm tên truyện, tác giả...';
-      searchBox.setAttribute('aria-label', 'Tìm tên truyện hoặc tác giả');
-      searchBox.className = 'site-search';
-
-      document.body.appendChild(searchBox);
-
-      function toggleSearch() {
-        const isVisible = searchBox.classList.toggle('is-visible');
-
-        if (isVisible) {
-          searchBox.focus();
-        }
-      }
-
-      $('#focusSearch')?.addEventListener('click', toggleSearch);
-
-      $('#footerSearch')?.addEventListener('click', event => {
-        event.preventDefault();
-
-        if (!searchBox.classList.contains('is-visible')) {
-          searchBox.classList.add('is-visible');
-        }
-
-        searchBox.focus();
-        $('#library')?.scrollIntoView({ behavior: 'smooth' });
-      });
-
-      // Lấy ảnh bìa từ dữ liệu truyện
-      function coverUrl(story) {
-        return story.coverImage || story.cover_image || story.cover || '';
-      }
-
-      function titleOf(story) {
-        return story.title || 'Truyện chưa đặt tên';
-      }
-
-      // Nếu file chi tiết của bạn tên khác, sửa đường dẫn tại đây.
-      function linkOf(story) {
-        return 'detail.html?id=' + encodeURIComponent(story.id);
-      }
-
-      // Hiển thị danh sách
-      function render(stories) {
-        const grid = $('#grid');
-        const rankingList = $('#rankingList');
-        const latestList = $('#latestList');
-
-        if (!grid || !rankingList || !latestList) return;
-
-        if (!stories.length) {
-          grid.innerHTML =
-            '<div class="empty">Chưa có truyện phù hợp. Hãy thêm truyện trong trang quản trị.</div>';
-
-          rankingList.innerHTML =
-            '<p class="footer-desc">Chưa có dữ liệu xếp hạng.</p>';
-
-          latestList.innerHTML =
-            '<p class="footer-desc">Chưa có truyện mới cập nhật.</p>';
-
-          return;
-        }
-
-        grid.innerHTML = stories.slice(0, 12).map((story, index) => {
-          const cover = coverUrl(story);
-
-          return `
-            <a class="book-card" href="${linkOf(story)}">
-              <div class="book-cover">
-                ${
-                  cover
-                    ? `<img loading="lazy" src="${esc(cover)}" alt="${esc(titleOf(story))}">`
-                    : `<div class="fallback">${esc(titleOf(story))}</div>`
-                }
-                ${index < 2 ? '<span class="hot">HOT</span>' : ''}
-              </div>
-
-              <div class="book-info">
-                <h3>${esc(titleOf(story))}</h3>
-                <div class="book-stats">
-                  <span>◉ ${esc(story.views ?? '—')}</span>
-                  <b>♥ ${esc(story.likes ?? '—')}</b>
-                </div>
-              </div>
-            </a>
-          `;
-        }).join('');
-
-        rankingList.innerHTML = stories.slice(0, 5).map((story, index) => `
-          <a class="ranking" href="${linkOf(story)}">
-            <span class="rank-num ${index === 0 ? 'gold' : ''}">${index + 1}</span>
-            <span>${esc(titleOf(story))}</span>
-          </a>
-        `).join('');
-
-        latestList.innerHTML = stories.slice(0, 4).map(story => {
-          const cover = coverUrl(story);
-          const chapterCount = Array.isArray(story.chapters)
-            ? story.chapters.length
-            : 0;
-
-          return `
-            <a class="updated-row" href="${linkOf(story)}">
-              ${
-                cover
-                  ? `<img loading="lazy" src="${esc(cover)}" alt="${esc(titleOf(story))}">`
-                  : '<span class="updated-placeholder">♡</span>'
-              }
-
-              <span class="updated-copy">
-                <b>${esc(titleOf(story))}</b>
-                <small>
-                  ${chapterCount ? `Chương ${chapterCount}` : 'Đang cập nhật'}
-                </small>
-              </span>
-
-              <span class="updated-time">Mới</span>
-            </a>
-          `;
-        }).join('');
-
-        // Ảnh truyện đầu tiên làm hình minh họa banner
-        const firstCover = coverUrl(stories[0]);
-        const heroCover = $('#heroCover');
-
-        if (firstCover && heroCover) {
-          heroCover.style.backgroundImage =
-            `url("${firstCover.replace(/"/g, '%22')}")`;
-        }
-
-        const heroRead = $('#heroRead');
-
-        if (heroRead) {
-          heroRead.href = linkOf(stories[0]);
-        }
-      }
-
-      // Tải truyện từ db.js / Supabase
-      async function init() {
-        const grid = $('#grid');
-
-        try {
-          if (typeof window.mtLoadStories !== 'function') {
-            throw new Error('Không tìm thấy mtLoadStories. Hãy kiểm tra assets/js/db.js.');
-          }
-
-          const result = await window.mtLoadStories();
-          allStories = Array.isArray(result) ? result : [];
-          render(allStories);
-
-        } catch (error) {
-          console.error('Lỗi tải truyện:', error);
-
-          if (grid) {
-            grid.innerHTML = `
-              <div class="empty">
-                Không tải được thư viện truyện.
-                Hãy kiểm tra kết nối Supabase, stories.json và assets/js/db.js.
-              </div>
-            `;
-          }
-        }
-      }
-
-      // Tìm theo tên, tác giả hoặc thể loại
-      searchBox.addEventListener('input', () => {
-        const query = searchBox.value.trim().toLocaleLowerCase('vi');
-
-        const filtered = allStories.filter(story => {
-          const searchableText = [
-            story.title || '',
-            story.author || '',
-            ...(Array.isArray(story.genres) ? story.genres : [])
-          ].join(' ').toLocaleLowerCase('vi');
-
-          return searchableText.includes(query);
+          document.querySelectorAll('[data-quick-genre]').forEach(function (item) {
+            item.classList.toggle('active', item === button);
+          });
         });
-
-        render(filtered);
       });
 
-      // Lọc theo thể loại
-      document.querySelectorAll('[data-genre]').forEach(link => {
-        link.addEventListener('click', () => {
-          const genre = link.dataset.genre.toLocaleLowerCase('vi');
+      /*
+       * Ô tìm kiếm: lọc các thẻ truyện đang được hiển thị.
+       * Không thay đổi dữ liệu hoặc cấu hình Supabase.
+       */
+      var searchForm = document.getElementById('searchForm');
+      var searchInput = document.getElementById('searchInput');
 
-          const filtered = allStories.filter(story => {
-            const genres = Array.isArray(story.genres) ? story.genres : [];
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var query = searchInput.value.trim().toLocaleLowerCase('vi');
 
-            return genres.some(item =>
-              String(item).toLocaleLowerCase('vi').includes(genre)
-            ) || String(story.title || '')
-              .toLocaleLowerCase('vi')
-              .includes(genre);
+          document.querySelectorAll('#grid .book-card').forEach(function (card) {
+            card.hidden = !card.textContent.toLocaleLowerCase('vi').includes(query);
           });
 
-          render(filtered);
+          var visible = document.querySelectorAll(
+            '#grid .book-card:not([hidden])'
+          ).length;
+
+          var count = document.getElementById('count');
+          var empty = document.getElementById('emptyLibrary');
+
+          if (count) count.textContent = visible + ' truyện';
+          if (empty) empty.hidden = visible > 0;
         });
-      });
 
-      // Chọn truyện ngẫu nhiên
-      $('#randomStory')?.addEventListener('click', event => {
-        if (!allStories.length) return;
-
-        event.preventDefault();
-
-        const randomIndex = Math.floor(Math.random() * allStories.length);
-        window.location.href = linkOf(allStories[randomIndex]);
-      });
-
-      init();
+        searchInput.addEventListener('input', function () {
+          if (!searchInput.value.trim()) {
+            searchForm.dispatchEvent(
+              new Event('submit', { bubbles: true, cancelable: true })
+            );
+          }
+        });
+      }
     })();
   </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
