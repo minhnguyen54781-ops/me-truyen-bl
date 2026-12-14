@@ -244,3 +244,428 @@
   }
 }
 
+
+/* ========================================
+   ME TRUYEN — CREATIVE FOOTER
+   Dark / Pink / Soft glow / Responsive
+======================================== */
+
+.mt-creative-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 76px;
+  padding: 0 clamp(20px, 5vw, 72px);
+  color: #e9e4ed;
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      rgba(236, 59, 105, 0.09),
+      transparent 42%
+    ),
+    linear-gradient(180deg, #151319 0%, #0e0d11 100%);
+  border-top: 1px solid rgba(255, 133, 166, 0.18);
+}
+
+.mt-creative-footer *,
+.mt-creative-footer *::before,
+.mt-creative-footer *::after {
+  box-sizing: border-box;
+}
+
+.mt-footer-glow {
+  position: absolute;
+  z-index: -1;
+  top: -110px;
+  right: 8%;
+  width: 260px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(232, 52, 105, 0.12);
+  filter: blur(85px);
+  pointer-events: none;
+  animation: mt-footer-glow 7s ease-in-out infinite alternate;
+}
+
+.mt-footer-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Brand */
+
+.mt-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 36px 0 30px;
+}
+
+.mt-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.mt-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  color: #ff8eaa;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 116, 153, 0.15),
+    rgba(255, 255, 255, 0.025)
+  );
+  border: 1px solid rgba(255, 145, 173, 0.25);
+  border-radius: 16px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mt-logo-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.mt-footer-logo:hover .mt-logo-icon {
+  transform: translateY(-3px) rotate(-4deg);
+  border-color: rgba(255, 145, 173, 0.6);
+  box-shadow: 0 8px 28px rgba(239, 49, 91, 0.13);
+}
+
+.mt-logo-word {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mt-logo-name {
+  font-size: 23px;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -0.7px;
+}
+
+.mt-logo-name b {
+  color: #ff587e;
+}
+
+.mt-logo-caption {
+  color: #8f8795;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.mt-footer-slogan {
+  position: relative;
+  margin: 0;
+  color: #bdb5c3;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.mt-heart {
+  display: inline-block;
+  margin-left: 5px;
+  color: #ff7798;
+  font-size: 19px;
+  animation: mt-heart-beat 2.4s ease-in-out infinite;
+}
+
+/* Divider */
+
+.mt-footer-divider {
+  position: relative;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mt-footer-divider span {
+  display: block;
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, #ff557c, transparent);
+}
+
+/* Main content */
+
+.mt-footer-content {
+  display: grid;
+  grid-template-columns: 1fr 0.65fr 1.2fr;
+  gap: clamp(24px, 4vw, 60px);
+  padding: 32px 0 36px;
+}
+
+.mt-footer-label {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #ff91ad;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.7px;
+}
+
+.mt-footer-about p {
+  max-width: 340px;
+  margin: 0;
+  color: #a9a1af;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.mt-footer-navigation h3,
+.mt-footer-rights h3 {
+  margin: 0;
+  color: #f7f2f8;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.mt-footer-navigation h3 {
+  margin: 2px 0 16px;
+}
+
+.mt-footer-navigation a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin: 12px 0;
+  color: #aaa2b0;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.mt-footer-navigation a:hover {
+  color: #ff91ad;
+  transform: translateX(3px);
+}
+
+.mt-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: #ff8aa7;
+  background: rgba(255, 128, 160, 0.08);
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+/* Copyright — gentle, not aggressive */
+
+.mt-footer-rights {
+  padding: 19px 20px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 16px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.mt-footer-rights:hover {
+  background: rgba(255, 126, 160, 0.035);
+  border-color: rgba(255, 145, 173, 0.22);
+}
+
+.mt-rights-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mt-rights-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  color: #ff91ad;
+  background: rgba(255, 145, 173, 0.09);
+  border-radius: 10px;
+}
+
+.mt-rights-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.mt-footer-rights p {
+  margin: 0;
+  color: #aaa2b0;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.mt-rights-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  color: #e3bac7;
+  font-size: 11px;
+}
+
+.mt-rights-note span {
+  color: #ff7798;
+}
+
+/* Bottom line */
+
+.mt-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 0 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mt-footer-bottom p {
+  margin: 0;
+  color: #817988;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.mt-footer-bottom p strong {
+  color: #c9c0ce;
+  font-weight: 650;
+}
+
+.mt-footer-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #918997;
+  font-size: 11px;
+}
+
+.mt-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8ed6a8;
+  box-shadow: 0 0 9px rgba(142, 214, 168, 0.4);
+}
+
+.mt-bottom-heart {
+  color: #ff7798;
+}
+
+/* Animations */
+
+@keyframes mt-footer-glow {
+  from {
+    opacity: 0.55;
+    transform: translateX(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(18px);
+  }
+}
+
+@keyframes mt-heart-beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.13);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  .mt-footer-content {
+    grid-template-columns: 1fr 0.7fr;
+    gap: 30px;
+  }
+
+  .mt-footer-rights {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 560px) {
+  .mt-creative-footer {
+    margin-top: 48px;
+    padding: 0 20px;
+  }
+
+  .mt-footer-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+    padding: 27px 0 23px;
+  }
+
+  .mt-logo-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+
+  .mt-logo-name {
+    font-size: 21px;
+  }
+
+  .mt-footer-slogan {
+    font-size: 12px;
+  }
+
+  .mt-footer-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 25px 0;
+  }
+
+  .mt-footer-rights {
+    grid-column: auto;
+    padding: 17px;
+  }
+
+  .mt-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 17px 0 21px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-footer-glow,
+  .mt-heart {
+    animation: none;
+  }
+
+  .mt-footer-logo *,
+  .mt-footer-navigation a,
+  .mt-footer-rights {
+    transition: none;
+  }
+}
