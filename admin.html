@@ -322,10 +322,44 @@
         <label for="coverImage">URL ảnh bìa</label>
 
         <input
-          id="coverImage"
-          type="url"
-          placeholder="https://..."
-        >
+         
+<!-- ẢNH BÌA TRUYỆN -->
+<label for="coverImage">URL ảnh bìa (không bắt buộc)</label>
+<input
+  id="coverImage"
+  type="url"
+  placeholder="https://... (nếu có link ảnh)"
+>
+
+<label for="coverFile">Hoặc tải ảnh bìa từ máy tính</label>
+<input
+  id="coverFile"
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+>
+
+<p class="admin-note">
+  Chọn ảnh JPG, PNG hoặc WebP, tối đa 15 MB.
+  Ảnh sẽ được tải lên khi bạn nhấn Lưu truyện.
+</p>
+
+<div id="coverPreviewWrap" hidden style="margin:12px 0;">
+  <img
+    id="coverPreview"
+    alt="Xem trước ảnh bìa truyện"
+    style="display:block;width:140px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid #555;margin-bottom:10px;"
+  >
+
+  <button
+    id="removeCoverImage"
+    class="btn secondary"
+    type="button"
+  >
+    Bỏ ảnh bìa
+  </button>
+</div>
+
+<p id="coverUploadMessage" class="status-message" role="status"></p>
 
         <label for="description">Giới thiệu truyện</label>
 
